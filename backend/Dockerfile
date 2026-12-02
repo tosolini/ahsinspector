@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM eclipse-temurin:21-jre AS ksc-builder
+FROM eclipse-temurin:24-jre AS ksc-builder
 
 ARG KSC_VERSION=0.11
 RUN apt-get update && apt-get install -y --no-install-recommends curl unzip ca-certificates \
