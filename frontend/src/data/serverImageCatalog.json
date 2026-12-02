@@ -1,0 +1,1735 @@
+{
+  "source_repo": "netbox-community/devicetype-library",
+  "source_commit": "981468d6caec9876af852d8d08661426900f1783",
+  "generated_at": "2026-12-02T11:34:57.807706+00:00",
+  "items": [
+    {
+      "slug": "hp-elitedesk-705-g4-mini",
+      "model": "EliteDesk 705 G4 Mini",
+      "manufacturer": "HP",
+      "part_number": null,
+      "u_height": 1,
+      "front_image": "/server-images/hp-elitedesk-705-g4-mini.front.webp",
+      "rear_image": "/server-images/hp-elitedesk-705-g4-mini.rear.webp"
+    },
+    {
+      "slug": "hp-elitedesk-800-g2-mini",
+      "model": "EliteDesk 800 G2 Mini",
+      "manufacturer": "HP",
+      "part_number": "hp-elitedesk-800-g2-mini",
+      "u_height": 1,
+      "front_image": "/server-images/hp-elitedesk-800-g2-mini.front.webp",
+      "rear_image": "/server-images/hp-elitedesk-800-g2-mini.rear.webp"
+    },
+    {
+      "slug": "hp-elitedesk-800-g5-mini",
+      "model": "EliteDesk 800 G5 Mini",
+      "manufacturer": "HP",
+      "part_number": "hp-elitedesk-800-g5-mini",
+      "u_height": 1,
+      "front_image": "/server-images/hp-elitedesk-800-g5-mini.front.webp",
+      "rear_image": "/server-images/hp-elitedesk-800-g5-mini.rear.webp"
+    },
+    {
+      "slug": "hp-elitedesk-800-g9-mini",
+      "model": "EliteDesk 800 G9 Mini",
+      "manufacturer": "HP",
+      "part_number": "hp-elitedesk-800-g9-mini",
+      "u_height": 1,
+      "front_image": "/server-images/hp-elitedesk-800-g9-mini.front.webp",
+      "rear_image": "/server-images/hp-elitedesk-800-g9-mini.rear.webp"
+    },
+    {
+      "slug": "hp-t630-thin-client",
+      "model": "t630 Thin Client",
+      "manufacturer": "HP",
+      "part_number": "3KX20UT",
+      "u_height": 0,
+      "front_image": "/server-images/hp-t630-thin-client.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hp-z420",
+      "model": "Z420",
+      "manufacturer": "HP",
+      "part_number": "hp-z420",
+      "u_height": 2,
+      "front_image": "/server-images/hp-z420.front.webp",
+      "rear_image": "/server-images/hp-z420.rear.webp"
+    },
+    {
+      "slug": "hpe-1810-48g",
+      "model": "1810-48G",
+      "manufacturer": "HPE",
+      "part_number": "J9660A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-1810-48g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-5406r-zl2",
+      "model": "5406R zl2",
+      "manufacturer": "HPE",
+      "part_number": "J9850A",
+      "u_height": 4,
+      "front_image": "/server-images/hpe-5406r-zl2.front.webp",
+      "rear_image": "/server-images/hpe-5406r-zl2.rear.webp"
+    },
+    {
+      "slug": "hpe-5412r-zl2",
+      "model": "5412R zl2",
+      "manufacturer": "HPE",
+      "part_number": "J9851A",
+      "u_height": 7,
+      "front_image": "/server-images/hpe-5412r-zl2.front.webp",
+      "rear_image": "/server-images/hpe-5412r-zl2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-1930-48g",
+      "model": "Aruba 1930 48G",
+      "manufacturer": "HPE",
+      "part_number": "JL685A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-1930-48g.front.webp",
+      "rear_image": "/server-images/hpe-aruba-1930-48g.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2530-24",
+      "model": "Aruba 2530-24",
+      "manufacturer": "HPE",
+      "part_number": "J9782A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-24.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-24g",
+      "model": "Aruba 2530-24G",
+      "manufacturer": "HPE",
+      "part_number": "J9776A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-24g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-24g-poep",
+      "model": "Aruba 2530-24G-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "J9773A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-24g-poep.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-48",
+      "model": "Aruba 2530-48",
+      "manufacturer": "HPE",
+      "part_number": "J9781A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-48.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-48-poep",
+      "model": "Aruba 2530-48-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "J9778A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-48-poep.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-48g",
+      "model": "Aruba 2530-48G",
+      "manufacturer": "HPE",
+      "part_number": "J9775A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-48g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-48g-poep",
+      "model": "Aruba 2530-48G-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "J9772A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-48g-poep.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2530-8-poep",
+      "model": "Aruba 2530-8-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "J9780A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-8-poep.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2530-8-poep.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2530-8g",
+      "model": "Aruba 2530-8G",
+      "manufacturer": "HPE",
+      "part_number": "J9777A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-8g.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2530-8g.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2530-8g-poep",
+      "model": "Aruba 2530-8G-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "J9774A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2530-8g-poep.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2530-8g-poep.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2540-24g-4sfpp",
+      "model": "Aruba 2540-24G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL354A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2540-24g-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2540-24g-poep-4sfpp",
+      "model": "Aruba 2540-24G-PoE+-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL356A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2540-24g-poep-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2540-48g-4sfpp",
+      "model": "Aruba 2540-48G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL355A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2540-48g-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2540-48g-poep-4sfpp",
+      "model": "Aruba 2540-48G-PoE+-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL357A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2540-48g-poep-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-12g-poep-2sfpp",
+      "model": "Aruba 2930F-12G-PoE+-2SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL693A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-12g-poep-2sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930f-12g-poep-2sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2930f-24g-4sfp",
+      "model": "Aruba 2930F-24G-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "JL259A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-24g-4sfp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-24g-4sfpp",
+      "model": "Aruba 2930F-24G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL253A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-24g-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-24g-poep-4sfp",
+      "model": "Aruba 2930F-24G-POE+-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "JL261A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-24g-poep-4sfp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-24g-poep-4sfpp",
+      "model": "Aruba 2930F-24G-PoE+-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL255A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-24g-poep-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-48g-4sfpp",
+      "model": "Aruba 2930F-48G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL254A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-48g-4sfpp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930f-48g-poep-4sfp",
+      "model": "Aruba 2930F-48G-PoE+-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "JL557A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-48g-poep-4sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930f-48g-poep-4sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2930f-8g-poep-2sfpp",
+      "model": "Aruba 2930F-8G-PoE+-2SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL258A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930f-8g-poep-2sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930f-8g-poep-2sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2930m-24g",
+      "model": "Aruba 2930M-24G",
+      "manufacturer": "HPE",
+      "part_number": "JL319A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930m-24g.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930m-24g.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2930m-24sr-poep",
+      "model": "Aruba 2930M-24SR-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "JL324A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930m-24sr-poep.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-2930m-48g",
+      "model": "Aruba 2930M-48G",
+      "manufacturer": "HPE",
+      "part_number": "JL321A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930m-48g.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930m-48g.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-2930m-48g-poep",
+      "model": "Aruba 2930M-48G-PoE+",
+      "manufacturer": "HPE",
+      "part_number": "JL322A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-2930m-48g-poep.front.webp",
+      "rear_image": "/server-images/hpe-aruba-2930m-48g-poep.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-3810m-24g-1-slot-switch",
+      "model": "Aruba 3810M 24G 1-slot Switch",
+      "manufacturer": "HPE",
+      "part_number": "JL071A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-3810m-24g-1-slot-switch.front.webp",
+      "rear_image": "/server-images/hpe-aruba-3810m-24g-1-slot-switch.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-3810m-48g-poep-1-slot",
+      "model": "Aruba 3810M 48G PoeP 1-slot",
+      "manufacturer": "HPE",
+      "part_number": "JL074A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-3810m-48g-poep-1-slot.front.webp",
+      "rear_image": "/server-images/hpe-aruba-3810m-48g-poep-1-slot.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-5406r-zl2",
+      "model": "Aruba 5406R zl2",
+      "manufacturer": "HPE",
+      "part_number": "J9821A",
+      "u_height": 4,
+      "front_image": "/server-images/hpe-aruba-5406r-zl2.front.webp",
+      "rear_image": "/server-images/hpe-aruba-5406r-zl2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-5412r-zl2",
+      "model": "Aruba 5412R zl2",
+      "manufacturer": "HPE",
+      "part_number": "J9822A",
+      "u_height": 7,
+      "front_image": "/server-images/hpe-aruba-5412r-zl2.front.webp",
+      "rear_image": "/server-images/hpe-aruba-5412r-zl2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-5420",
+      "model": "Aruba 5420",
+      "manufacturer": "HPE",
+      "part_number": "S0U60A",
+      "u_height": 4,
+      "front_image": "/server-images/hpe-aruba-5420.front.webp",
+      "rear_image": "/server-images/hpe-aruba-5420.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-12g-poe4-2sfp",
+      "model": "Aruba 6000-12G-POE4-2SFP",
+      "manufacturer": "HPE",
+      "part_number": "R8N89A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-12g-poe4-2sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-12g-poe4-2sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-24g-4sfp",
+      "model": "Aruba 6000-24G-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "R8N88A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-24g-4sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-24g-4sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-24g-poe4-4sfp",
+      "model": "Aruba 6000-24G-POE4-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "R8N87A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-24g-poe4-4sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-24g-poe4-4sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-48g-4sfp",
+      "model": "Aruba 6000-48G-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "R8N86A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-48g-4sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-48g-4sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-48g-poe4-4sfp",
+      "model": "Aruba 6000-48G-POE4-4SFP",
+      "manufacturer": "HPE",
+      "part_number": "R8N85A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-48g-poe4-4sfp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-48g-poe4-4sfp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6000-48g-poe4-4sfp-740w",
+      "model": "Aruba 6000-48G-POE4-4SFP 740W",
+      "manufacturer": "HPE",
+      "part_number": "R9Y03A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6000-48g-poe4-4sfp-740w.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6000-48g-poe4-4sfp-740w.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-12g-poe4-2sfpp",
+      "model": "Aruba 6100-12G-POE4-2SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL679A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-12g-poe4-2sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-12g-poe4-2sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-24g-4sfpp",
+      "model": "Aruba 6100-24G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL678A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-24g-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-24g-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-24g-poe4-4sfpp",
+      "model": "Aruba 6100-24G-POE4-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL677A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-24g-poe4-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-24g-poe4-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-48g-4sfpp",
+      "model": "Aruba 6100-48G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL676A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-48g-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-48g-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-48g-poe4-4sfpp",
+      "model": "Aruba 6100-48G-POE4-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL675A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-48g-poe4-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-48g-poe4-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6100-48g-poe4-4sfpp-740w",
+      "model": "Aruba 6100-48G-POE4-4SFP+ 740W",
+      "manufacturer": "HPE",
+      "part_number": "R9Y04A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6100-48g-poe4-4sfpp-740w.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6100-48g-poe4-4sfpp-740w.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-24g-4sfpp",
+      "model": "Aruba 6200F-24G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL724A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-24g-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-24g-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-24g-4sfpp-b",
+      "model": "Aruba 6200F-24G-4SFP+ B",
+      "manufacturer": "HPE",
+      "part_number": "JL724B",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-24g-4sfpp-b.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-24g-4sfpp-b.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-24g-poe4-4sfpp",
+      "model": "Aruba 6200F-24G-POE4-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL725A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-24g-poe4-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-24g-poe4-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-48g-4sfpp",
+      "model": "Aruba 6200F-48G-4SFP+",
+      "manufacturer": "HPE",
+      "part_number": "JL726A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-48g-4sfpp.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-48g-4sfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-48g-poe4-4sfpp-370w",
+      "model": "Aruba 6200F-48G-POE4-4SFP+ 370w",
+      "manufacturer": "HPE",
+      "part_number": "JL727A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-48g-poe4-4sfpp-370w.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-48g-poe4-4sfpp-370w.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6200f-48g-poe4-4sfpp-740w",
+      "model": "Aruba 6200F-48G-POE4-4SFP+ 740W",
+      "manufacturer": "HPE",
+      "part_number": "JL728A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6200f-48g-poe4-4sfpp-740w.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6200f-48g-poe4-4sfpp-740w.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300f-24g-4sfp56",
+      "model": "Aruba 6300F-24G-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL668A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300f-24g-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300f-24g-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300f-24g-poe4-4sfp56",
+      "model": "Aruba 6300F-24G-POE4-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL666A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300f-24g-poe4-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300f-24g-poe4-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300f-48g-4sfp56",
+      "model": "Aruba 6300F-48G-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL667A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300f-48g-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300f-48g-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300f-48g-poe4-4sfp56",
+      "model": "Aruba 6300F-48G-POE4-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL665A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300f-48g-poe4-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300f-48g-poe4-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-24g-4sfp56",
+      "model": "Aruba 6300M-24G-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL664A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300m-24g-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-24g-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-24g-poe4-4sfp56",
+      "model": "Aruba 6300M-24G-POE4-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL662A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300m-24g-poe4-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-24g-poe4-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-24sfpp-4sfp56",
+      "model": "Aruba 6300M-24SFPP-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL658A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300m-24sfpp-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-24sfpp-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-48g-4sfp56",
+      "model": "Aruba 6300M-48G-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL663A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300m-48g-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-48g-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-48g-poe4-4sfp56",
+      "model": "Aruba 6300M-48G-POE4-4SFP56",
+      "manufacturer": "HPE",
+      "part_number": "JL661A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-6300m-48g-poe4-4sfp56.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-48g-poe4-4sfp56.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6300m-48sr10-poe8-4qsfp28",
+      "model": "Aruba 6300M-48SR10-POE8-4QSFP28",
+      "manufacturer": "HPE",
+      "part_number": "S0E91A",
+      "u_height": 1.0,
+      "front_image": "/server-images/hpe-aruba-6300m-48sr10-poe8-4qsfp28.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6300m-48sr10-poe8-4qsfp28.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6405",
+      "model": "Aruba 6405",
+      "manufacturer": "HPE",
+      "part_number": "R0X24A",
+      "u_height": 7,
+      "front_image": "/server-images/hpe-aruba-6405.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6405.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6405-v2",
+      "model": "Aruba 6405 v2",
+      "manufacturer": "HPE",
+      "part_number": "R0X24C",
+      "u_height": 7,
+      "front_image": "/server-images/hpe-aruba-6405-v2.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6405-v2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6410",
+      "model": "Aruba 6410",
+      "manufacturer": "HPE",
+      "part_number": "R0X25A",
+      "u_height": 12,
+      "front_image": "/server-images/hpe-aruba-6410.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6410.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-6410-v2",
+      "model": "Aruba 6410 v2",
+      "manufacturer": "HPE",
+      "part_number": "R0X25C",
+      "u_height": 12,
+      "front_image": "/server-images/hpe-aruba-6410-v2.front.webp",
+      "rear_image": "/server-images/hpe-aruba-6410-v2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7005",
+      "model": "Aruba 7005",
+      "manufacturer": "HPE",
+      "part_number": "JW634A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7005.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7005.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7008",
+      "model": "Aruba 7008",
+      "manufacturer": "HPE",
+      "part_number": "JX927A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7008.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7008.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7010",
+      "model": "Aruba 7010",
+      "manufacturer": "HPE",
+      "part_number": "JW679A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7010.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7010.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7024",
+      "model": "Aruba 7024",
+      "manufacturer": "HPE",
+      "part_number": "JW682A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7024.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7024.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7030",
+      "model": "Aruba 7030",
+      "manufacturer": "HPE",
+      "part_number": "JW687A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7030.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7030.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7205",
+      "model": "Aruba 7205",
+      "manufacturer": "HPE",
+      "part_number": "JW736A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7205.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7205.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7210",
+      "model": "Aruba 7210",
+      "manufacturer": "HPE",
+      "part_number": "JW744A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7210.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7210.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7220",
+      "model": "Aruba 7220",
+      "manufacturer": "HPE",
+      "part_number": "JW752A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7220.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7220.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7240",
+      "model": "Aruba 7240",
+      "manufacturer": "HPE",
+      "part_number": "JW760A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7240.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7240.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-7280",
+      "model": "Aruba 7280",
+      "manufacturer": "HPE",
+      "part_number": "JX910A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-7280.front.webp",
+      "rear_image": "/server-images/hpe-aruba-7280.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8320-32q",
+      "model": "Aruba 8320-32Q",
+      "manufacturer": "HPE",
+      "part_number": "JL579A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8320-32q.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8320-32q.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8325-32c-back-to-front",
+      "model": "Aruba 8325-32C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL627A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8325-32c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8325-32c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8325-32c-front-to-back",
+      "model": "Aruba 8325-32C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL626A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8325-32c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8325-32c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8325-48y8c-back-to-front",
+      "model": "Aruba 8325-48Y8C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL625A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8325-48y8c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8325-48y8c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8325-48y8c-front-to-back",
+      "model": "Aruba 8325-48Y8C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL624A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8325-48y8c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8325-48y8c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-12c-back-to-front",
+      "model": "Aruba 8360-12C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL709C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-12c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-12c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-12c-front-to-back",
+      "model": "Aruba 8360-12C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL708C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-12c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-12c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-16y2c-back-to-front",
+      "model": "Aruba 8360-16Y2C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL703C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-16y2c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-16y2c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-16y2c-front-to-back",
+      "model": "Aruba 8360-16Y2C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL702C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-16y2c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-16y2c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-24xf2c-back-to-front",
+      "model": "Aruba 8360-24XF2C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL711C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-24xf2c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-24xf2c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-24xf2c-front-to-back",
+      "model": "Aruba 8360-24XF2C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL710C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-24xf2c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-24xf2c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-32y4c-back-to-front",
+      "model": "Aruba 8360-32Y4C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL701C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-32y4c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-32y4c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-32y4c-front-to-back",
+      "model": "Aruba 8360-32Y4C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL700C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-32y4c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-32y4c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-48xt4c-back-to-front",
+      "model": "Aruba 8360-48XT4C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL707C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-48xt4c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-48xt4c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-48xt4c-front-to-back",
+      "model": "Aruba 8360-48XT4C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL706C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-48xt4c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-48xt4c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-48y6c-back-to-front",
+      "model": "Aruba 8360-48Y6C Back-to-Front",
+      "manufacturer": "HPE",
+      "part_number": "JL705C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-48y6c-back-to-front.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-48y6c-back-to-front.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-8360-48y6c-front-to-back",
+      "model": "Aruba 8360-48Y6C Front-to-Back",
+      "manufacturer": "HPE",
+      "part_number": "JL704C",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-8360-48y6c-front-to-back.front.webp",
+      "rear_image": "/server-images/hpe-aruba-8360-48y6c-front-to-back.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-205",
+      "model": "Aruba AP-205",
+      "manufacturer": "HPE",
+      "part_number": "AP-205",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-205.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-205.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-207",
+      "model": "Aruba AP-207",
+      "manufacturer": "HPE",
+      "part_number": "AP-207",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-207.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-207.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-215",
+      "model": "Aruba AP-215",
+      "manufacturer": "HPE",
+      "part_number": "AP-215",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-215.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-215.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-303",
+      "model": "Aruba AP-303",
+      "manufacturer": "HPE",
+      "part_number": "AP-303",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-303.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-303.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-303h",
+      "model": "Aruba AP-303H",
+      "manufacturer": "HPE",
+      "part_number": "AP-303H",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-303h.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-303h.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-305",
+      "model": "Aruba AP-305",
+      "manufacturer": "HPE",
+      "part_number": "AP-305",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-305.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-305.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-315",
+      "model": "Aruba AP-315",
+      "manufacturer": "HPE",
+      "part_number": "AP-315",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-315.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-315.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-335",
+      "model": "Aruba AP-335",
+      "manufacturer": "HPE",
+      "part_number": "AP-335",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-335.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-335.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-375",
+      "model": "Aruba AP-375",
+      "manufacturer": "HPE",
+      "part_number": "AP-375",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-375.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-375.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-377",
+      "model": "Aruba AP-377",
+      "manufacturer": "HPE",
+      "part_number": "AP-377",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-377.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-377.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-505",
+      "model": "Aruba AP-505",
+      "manufacturer": "HPE",
+      "part_number": "AP-505",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-505.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-505.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-505h",
+      "model": "Aruba AP-505H",
+      "manufacturer": "HPE",
+      "part_number": "AP-505H",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-505h.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-505h.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-515",
+      "model": "Aruba AP-515",
+      "manufacturer": "HPE",
+      "part_number": "AP-515",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-515.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-515.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-518",
+      "model": "Aruba AP-518",
+      "manufacturer": "HPE",
+      "part_number": "AP-518",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-518.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-518.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-535",
+      "model": "Aruba AP-535",
+      "manufacturer": "HPE",
+      "part_number": "AP-535",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-535.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-535.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-555",
+      "model": "Aruba AP-555",
+      "manufacturer": "HPE",
+      "part_number": "AP-555",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-555.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-555.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-575",
+      "model": "Aruba AP-575",
+      "manufacturer": "HPE",
+      "part_number": "AP-575",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-575.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-ap-605h",
+      "model": "Aruba AP-605H",
+      "manufacturer": "HPE",
+      "part_number": "AP-605H",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-605h.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-605h.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-615",
+      "model": "Aruba AP-615",
+      "manufacturer": "HPE",
+      "part_number": "AP-615",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-615.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-615.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-635",
+      "model": "Aruba AP-635",
+      "manufacturer": "HPE",
+      "part_number": "AP-635",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-635.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-635.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-655",
+      "model": "Aruba AP-655",
+      "manufacturer": "HPE",
+      "part_number": "AP-655",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-655.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-655.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-675",
+      "model": "Aruba AP-675",
+      "manufacturer": "HPE",
+      "part_number": "AP-675",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-675.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-675.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-677",
+      "model": "Aruba AP-677",
+      "manufacturer": "HPE",
+      "part_number": "AP-677",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-677.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-677.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ap-679",
+      "model": "Aruba AP-679",
+      "manufacturer": "HPE",
+      "part_number": "AP-679",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-ap-679.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ap-679.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-10104",
+      "model": "Aruba EC-10104",
+      "manufacturer": "HPE",
+      "part_number": "201857",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-10104.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-10104.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-10106",
+      "model": "Aruba EC-10106",
+      "manufacturer": "HPE",
+      "part_number": "3510325",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-10106.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-10106.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-10108",
+      "model": "Aruba EC-10108",
+      "manufacturer": "HPE",
+      "part_number": "3510326",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-10108.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-10108.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-l-h",
+      "model": "Aruba EC-L-H",
+      "manufacturer": "HPE",
+      "part_number": "201754",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-l-h.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-l-h.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-m-h-ac",
+      "model": "Aruba EC-M-H AC",
+      "manufacturer": "HPE",
+      "part_number": "201762",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-m-h-ac.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-m-h-ac.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-s-p-ac",
+      "model": "Aruba EC-S-P AC",
+      "manufacturer": "HPE",
+      "part_number": "201687",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-s-p-ac.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-s-p-ac.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-s-p-dc",
+      "model": "Aruba EC-S-P DC",
+      "manufacturer": "HPE",
+      "part_number": "201743",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-s-p-dc.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-s-p-dc.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-us",
+      "model": "Aruba EC-US",
+      "manufacturer": "HPE",
+      "part_number": "201106",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-us.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-us.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-xl-h",
+      "model": "Aruba EC-XL-H",
+      "manufacturer": "HPE",
+      "part_number": "201756",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-xl-h.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-xl-h.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-xs",
+      "model": "Aruba EC-XS",
+      "manufacturer": "HPE",
+      "part_number": "200889",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-xs.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-xs.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-xs-fips",
+      "model": "Aruba EC-XS-FIPS",
+      "manufacturer": "HPE",
+      "part_number": "201447",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-xs-fips.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-xs-fips.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-xs-gen2",
+      "model": "Aruba EC-XS gen2",
+      "manufacturer": "HPE",
+      "part_number": "201571",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-xs-gen2.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-xs-gen2.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-ec-xs-gen3",
+      "model": "Aruba EC-XS gen3",
+      "manufacturer": "HPE",
+      "part_number": "201694",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-aruba-ec-xs-gen3.front.webp",
+      "rear_image": "/server-images/hpe-aruba-ec-xs-gen3.rear.webp"
+    },
+    {
+      "slug": "hpe-aruba-iap-315",
+      "model": "Aruba IAP-315",
+      "manufacturer": "HPE",
+      "part_number": "IAP-315",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-iap-315.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-aruba-iap-515",
+      "model": "Aruba IAP-515",
+      "manufacturer": "HPE",
+      "part_number": "IAP-515",
+      "u_height": 0,
+      "front_image": "/server-images/hpe-aruba-iap-515.front.webp",
+      "rear_image": "/server-images/hpe-aruba-iap-515.rear.webp"
+    },
+    {
+      "slug": "hpe-clearpass-c1000",
+      "model": "ClearPass C1000",
+      "manufacturer": "HPE",
+      "part_number": "JZ508A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-clearpass-c1000.front.webp",
+      "rear_image": "/server-images/hpe-clearpass-c1000.rear.webp"
+    },
+    {
+      "slug": "hpe-clearpass-c2000",
+      "model": "ClearPass C2000",
+      "manufacturer": "HPE",
+      "part_number": "JZ509A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-clearpass-c2000.front.webp",
+      "rear_image": "/server-images/hpe-clearpass-c2000.rear.webp"
+    },
+    {
+      "slug": "hpe-clearpass-c3000",
+      "model": "ClearPass C3000",
+      "manufacturer": "HPE",
+      "part_number": "JZ510A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-clearpass-c3000.front.webp",
+      "rear_image": "/server-images/hpe-clearpass-c3000.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-5710-24sfpp-6qsfpp-or-2qsfp28",
+      "model": "FlexFabric 5710 24SFP+ 6QSFP+ or 2QSFP28",
+      "manufacturer": "HPE",
+      "part_number": "JL587A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-flexfabric-5710-24sfpp-6qsfpp-or-2qsfp28.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-5710-24sfpp-6qsfpp-or-2qsfp28.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-5900af-48xg-4qsfpp",
+      "model": "FlexFabric 5900AF 48XG 4QSFP+",
+      "manufacturer": "HPE",
+      "part_number": "JC772A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-flexfabric-5900af-48xg-4qsfpp.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-5900af-48xg-4qsfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-5940-32qsfpp",
+      "model": "FlexFabric 5940 32QSFP+",
+      "manufacturer": "HPE",
+      "part_number": "JH396A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-flexfabric-5940-32qsfpp.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-5940-32qsfpp.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-5940-48sfpp-6qsfp28",
+      "model": "FlexFabric 5940 48SFP+ 6QSFP28",
+      "manufacturer": "HPE",
+      "part_number": "JH390A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-flexfabric-5940-48sfpp-6qsfp28.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-flexfabric-5950-4-slot",
+      "model": "FlexFabric 5950 4-slot",
+      "manufacturer": "HPE",
+      "part_number": "JH404A",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-flexfabric-5950-4-slot.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-5950-4-slot.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-7904",
+      "model": "FlexFabric 7904",
+      "manufacturer": "HPE",
+      "part_number": "JG682A",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-flexfabric-7904.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-7904.rear.webp"
+    },
+    {
+      "slug": "hpe-flexfabric-7910",
+      "model": "FlexFabric 7910",
+      "manufacturer": "HPE",
+      "part_number": "JG841A",
+      "u_height": 5,
+      "front_image": "/server-images/hpe-flexfabric-7910.front.webp",
+      "rear_image": "/server-images/hpe-flexfabric-7910.rear.webp"
+    },
+    {
+      "slug": "hpe-hp-5120-48g-ei",
+      "model": "HP 5120-48G EI",
+      "manufacturer": "HPE",
+      "part_number": "JE067A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-hp-5120-48g-ei.front.webp",
+      "rear_image": "/server-images/hpe-hp-5120-48g-ei.rear.webp"
+    },
+    {
+      "slug": "hpe-hp-5120-48g-ei-2-slots",
+      "model": "HP 5120-48G EI 2 Slots",
+      "manufacturer": "HPE",
+      "part_number": "JE069A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-hp-5120-48g-ei-2-slots.front.webp",
+      "rear_image": "/server-images/hpe-hp-5120-48g-ei-2-slots.rear.webp"
+    },
+    {
+      "slug": "hpe-msa-2040-sff-chassis-ac",
+      "model": "HPE MSA 2040 SFF Chassis AC",
+      "manufacturer": "HPE",
+      "part_number": "C8R10A",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-msa-2040-sff-chassis-ac.front.webp",
+      "rear_image": "/server-images/hpe-msa-2040-sff-chassis-ac.rear.webp"
+    },
+    {
+      "slug": "hpe-msa-2050-enclosure",
+      "model": "MSA 2050 Enclosure",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 2,
+      "front_image": "/server-images/hpe-msa-2050-enclosure.front.webp",
+      "rear_image": "/server-images/hpe-msa-2050-enclosure.rear.webp"
+    },
+    {
+      "slug": "hpe-msr1002-4-ac-router",
+      "model": "MSR1002-4 AC Router",
+      "manufacturer": "HPE",
+      "part_number": "JG875A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-msr1002-4-ac-router.front.webp",
+      "rear_image": "/server-images/hpe-msr1002-4-ac-router.rear.webp"
+    },
+    {
+      "slug": "hpe-msr954-ac-router",
+      "model": "MSR954 AC Router",
+      "manufacturer": "HPE",
+      "part_number": "JH296A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-msr954-ac-router.front.webp",
+      "rear_image": "/server-images/hpe-msr954-ac-router.rear.webp"
+    },
+    {
+      "slug": "hpe-officeconnect-1820-24g",
+      "model": "OfficeConnect 1820-24G",
+      "manufacturer": "HPE",
+      "part_number": "J9980A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-24g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1820-24g-poe-185w",
+      "model": "OfficeConnect 1820-24G-PoE-185W",
+      "manufacturer": "HPE",
+      "part_number": "J9983A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-24g-poe-185w.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1820-48g",
+      "model": "OfficeConnect 1820-48G",
+      "manufacturer": "HPE",
+      "part_number": "J9981A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-48g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1820-48g-poe-370w",
+      "model": "OfficeConnect 1820-48G-PoE-370W",
+      "manufacturer": "HPE",
+      "part_number": "J9984A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-48g-poe-370w.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1820-8g",
+      "model": "OfficeConnect 1820-8G",
+      "manufacturer": "HPE",
+      "part_number": "J9979A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-8g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1820-8g-poe-65w",
+      "model": "OfficeConnect 1820-8G-PoE-65W",
+      "manufacturer": "HPE",
+      "part_number": "J9982A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1820-8g-poe-65w.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1920-16g",
+      "model": "OfficeConnect 1920-16G",
+      "manufacturer": "HPE",
+      "part_number": "JG923A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1920-16g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1920-24g-poe-180w",
+      "model": "OfficeConnect 1920-24G-PoE-180W",
+      "manufacturer": "HPE",
+      "part_number": "JG925A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1920-24g-poe-180w.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1920-8g",
+      "model": "OfficeConnect 1920-8G",
+      "manufacturer": "HPE",
+      "part_number": "JG920A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1920-8g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1920s-24g-2sfp",
+      "model": "OfficeConnect 1920S-24G-2SFP",
+      "manufacturer": "HPE",
+      "part_number": "JL386A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1920s-24g-2sfp.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-officeconnect-1920s-8g",
+      "model": "OfficeConnect 1920S-8G",
+      "manufacturer": "HPE",
+      "part_number": "JL380A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-officeconnect-1920s-8g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-1800-24g",
+      "model": "ProCurve 1800-24G",
+      "manufacturer": "HPE",
+      "part_number": "J9028B",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-1800-24g.front.webp",
+      "rear_image": "/server-images/hpe-procurve-1800-24g.rear.webp"
+    },
+    {
+      "slug": "hpe-procurve-2520-24-poe",
+      "model": "ProCurve 2520-24-PoE",
+      "manufacturer": "HPE",
+      "part_number": "J9138A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2520-24-poe.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-2520-8-poe",
+      "model": "ProCurve 2520-8-PoE",
+      "manufacturer": "HPE",
+      "part_number": "J9137A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2520-8-poe.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-2520g-24-poe",
+      "model": "ProCurve 2520G-24-PoE",
+      "manufacturer": "HPE",
+      "part_number": "J9299A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2520g-24-poe.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-2520g-8-poe",
+      "model": "ProCurve 2520G-8-PoE",
+      "manufacturer": "HPE",
+      "part_number": "J9298A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2520g-8-poe.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-2810-24g",
+      "model": "ProCurve 2810-24G",
+      "manufacturer": "HPE",
+      "part_number": "J9021A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2810-24g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-2810-48g",
+      "model": "ProCurve 2810-48G",
+      "manufacturer": "HPE",
+      "part_number": "J9022A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-procurve-2810-48g.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-procurve-5406zl",
+      "model": "ProCurve 5406zl",
+      "manufacturer": "HPE",
+      "part_number": "J8697A",
+      "u_height": 4,
+      "front_image": "/server-images/hpe-procurve-5406zl.front.webp",
+      "rear_image": "/server-images/hpe-procurve-5406zl.rear.webp"
+    },
+    {
+      "slug": "hpe-procurve-5412zl",
+      "model": "ProCurve 5412zl",
+      "manufacturer": "HPE",
+      "part_number": "J8698A",
+      "u_height": 7,
+      "front_image": "/server-images/hpe-procurve-5412zl.front.webp",
+      "rear_image": "/server-images/hpe-procurve-5412zl.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl20-gen11",
+      "model": "ProLiant DL20 Gen11",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 1.0,
+      "front_image": "/server-images/hpe-proliant-dl20-gen11.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl20-gen11.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl20-gen9",
+      "model": "ProLiant DL20 Gen9",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 1.0,
+      "front_image": "/server-images/hpe-proliant-dl20-gen9.front.webp",
+      "rear_image": null
+    },
+    {
+      "slug": "hpe-proliant-dl345-gen11",
+      "model": "ProLiant DL345 Gen11",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl345-gen11.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl345-gen11.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl360-gen10",
+      "model": "ProLiant DL360 Gen10",
+      "manufacturer": "HPE",
+      "part_number": "P19766-B21",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-proliant-dl360-gen10.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl360-gen10.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl360-gen10-plus",
+      "model": "ProLiant DL360 Gen10 Plus",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 1,
+      "front_image": "/server-images/hpe-proliant-dl360-gen10-plus.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl360-gen10-plus.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl360-gen11",
+      "model": "ProLiant DL360 Gen11",
+      "manufacturer": "HPE",
+      "part_number": "P19766-B21",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-proliant-dl360-gen11.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl360-gen11.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl360-gen9",
+      "model": "ProLiant DL360 Gen9",
+      "manufacturer": "HPE",
+      "part_number": "755258-B21",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-proliant-dl360-gen9.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl360-gen9.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl380-gen10",
+      "model": "ProLiant DL380 Gen10",
+      "manufacturer": "HPE",
+      "part_number": "P19717-B21",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl380-gen10.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl380-gen10.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl380-gen11",
+      "model": "ProLiant DL380 Gen11",
+      "manufacturer": "HPE",
+      "part_number": "P52534-B21",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl380-gen11.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl380-gen11.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl380e-gen8",
+      "model": "ProLiant DL380e Gen8",
+      "manufacturer": "HPE",
+      "part_number": "669257-B21",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl380e-gen8.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl380e-gen8.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl380p-gen8",
+      "model": "ProLiant DL380p Gen8",
+      "manufacturer": "HPE",
+      "part_number": "653200-B21",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl380p-gen8.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl380p-gen8.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dl385-gen10-plus-v2",
+      "model": "ProLiant DL385 Gen10 Plus v2",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dl385-gen10-plus-v2.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dl385-gen10-plus-v2.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dx385-gen10-plus",
+      "model": "ProLiant DX385 Gen10 Plus",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dx385-gen10-plus.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dx385-gen10-plus.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-dx385-gen10-plus-v2",
+      "model": "ProLiant DX385 Gen10 Plus V2",
+      "manufacturer": "HPE",
+      "part_number": null,
+      "u_height": 2,
+      "front_image": "/server-images/hpe-proliant-dx385-gen10-plus-v2.front.webp",
+      "rear_image": "/server-images/hpe-proliant-dx385-gen10-plus-v2.rear.webp"
+    },
+    {
+      "slug": "hpe-proliant-ml350-gen10",
+      "model": "ProLiant ML350 Gen10",
+      "manufacturer": "HPE",
+      "part_number": "P22094-XX1",
+      "u_height": 4,
+      "front_image": "/server-images/hpe-proliant-ml350-gen10.front.webp",
+      "rear_image": "/server-images/hpe-proliant-ml350-gen10.rear.webp"
+    },
+    {
+      "slug": "hpe-simplivity-380-gen10",
+      "model": "SimpliVity 380 Gen10",
+      "manufacturer": "HPE",
+      "part_number": "P56707-B21",
+      "u_height": 2,
+      "front_image": "/server-images/hpe-simplivity-380-gen10.front.webp",
+      "rear_image": "/server-images/hpe-simplivity-380-gen10.rear.webp"
+    },
+    {
+      "slug": "hpe-storeeasy-1460-gen10",
+      "model": "StoreEasy 1460 Gen10",
+      "manufacturer": "HPE",
+      "part_number": "R7G17A",
+      "u_height": 1,
+      "front_image": "/server-images/hpe-storeeasy-1460-gen10.front.webp",
+      "rear_image": "/server-images/hpe-storeeasy-1460-gen10.rear.webp"
+    }
+  ]
+}

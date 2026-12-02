@@ -1,0 +1,33 @@
+# Sensitive HPE AHS sample files (NEVER commit)
+samples/
+*.ahs
+*.bb
+*.zbb
+Discovery.md
+prompt.md
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Generated artifacts / local outputs
+backend/app/parser/generated/
+*.log
+.DS_Store
