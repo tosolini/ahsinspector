@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse, urlunparse
@@ -10,6 +12,14 @@ from urllib.parse import urlparse, urlunparse
 import httpx
 
 from app.i18n import resolve_locale
+
+DEFAULT_ALLOWED_AI_HOSTS: tuple[str, ...] = (
+    "host.docker.internal",
+    "localhost",
+    "127.0.0.1",
+    "api.openai.com",
+)
+_SAFE_PATH_SEGMENT_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 SYSTEM_PROMPTS: dict[str, str] = {
     "en": (
@@ -51,6 +61,59 @@ def resolve_base_url(base_url: str, in_docker: bool | None = None) -> str:
         netloc = f"host.docker.internal:{parsed.port}" if parsed.port else "host.docker.internal"
         return urlunparse(parsed._replace(netloc=netloc))
     return clean
+
+
+def sanitize_ai_base_url(
+    base_url: str,
+    allowed_hosts: Iterable[str] | None = None,
+    in_docker: bool | None = None,
+) -> str:
+    """Validate and reconstruct an AI endpoint base URL against an explicit host allowlist."""
+    resolved = resolve_base_url(base_url, in_docker=in_docker)
+    parsed = urlparse(resolved)
+
+    scheme = parsed.scheme.lower()
+    if scheme not in ("http", "https"):
+        raise ValueError("AI base_url must use http or https.")
+    safe_scheme = "https" if scheme == "https" else "http"
+
+    if parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.params:
+        raise ValueError("AI base_url must not contain credentials, query parameters, or fragments.")
+
+    host_lookup: dict[str, str] = {h.lower(): h.lower() for h in DEFAULT_ALLOWED_AI_HOSTS}
+    if allowed_hosts is not None:
+        for h in allowed_hosts:
+            clean_h = h.strip().lower()
+            if clean_h:
+                host_lookup[clean_h] = clean_h
+
+    raw_host = (parsed.hostname or "").strip().lower()
+    safe_host = host_lookup.get(raw_host)
+    if not safe_host:
+        raise ValueError(
+            f"AI host '{raw_host or 'empty'}' is not in the server allowlist "
+            "(configure AI_BASE_URL or AI_ALLOWED_HOSTS in .env)."
+        )
+
+    if safe_host == "api.openai.com" and safe_scheme != "https":
+        raise ValueError("api.openai.com requires https.")
+
+    port_suffix = ""
+    if parsed.port is not None:
+        if not (1 <= parsed.port <= 65535):
+            raise ValueError("Invalid port in AI base_url.")
+        port_suffix = f":{int(parsed.port)}"
+
+    safe_segments: list[str] = []
+    for seg in parsed.path.split("/"):
+        if not seg:
+            continue
+        if seg in (".", "..") or not _SAFE_PATH_SEGMENT_RE.match(seg):
+            raise ValueError("AI base_url contains an invalid path segment.")
+        safe_segments.append(seg)
+
+    safe_path = f"/{'/'.join(safe_segments)}" if safe_segments else ""
+    return f"{safe_scheme}://{safe_host}{port_suffix}{safe_path}"
 
 
 def _openai_chat_url(base_url: str) -> str:
@@ -103,6 +166,7 @@ async def request_ai_diagnosis(
     model: str,
     api_key: str | None = None,
     lang: str | None = None,
+    allowed_hosts: Iterable[str] | None = None,
 ) -> str:
     """Send the prepared AHS diagnostic payload to Ollama or an OpenAI-compatible API."""
     locale = resolve_locale(lang)
@@ -110,14 +174,14 @@ async def request_ai_diagnosis(
     user_content = json.dumps(payload, indent=2)
 
     prov = provider.strip().lower()
-    resolved_base = resolve_base_url(base_url)
+    safe_base = sanitize_ai_base_url(base_url, allowed_hosts=allowed_hosts)
 
-    async with httpx.AsyncClient(timeout=120.0) as client:
+    async with httpx.AsyncClient(timeout=120.0, follow_redirects=False) as client:
         # If user supplied a /v1 URL even with provider=ollama, use OpenAI-compatible /chat/completions directly
-        if prov in ("openai", "openai-compatible") or resolved_base.endswith(("/v1", "/chat/completions")):
+        if prov in ("openai", "openai-compatible") or safe_base.endswith(("/v1", "/chat/completions")):
             return await _call_openai_compatible(
                 client=client,
-                url=_openai_chat_url(resolved_base),
+                url=_openai_chat_url(safe_base),
                 model=model,
                 system_prompt=system_prompt,
                 user_content=user_content,
@@ -125,7 +189,7 @@ async def request_ai_diagnosis(
             )
 
         if prov == "ollama":
-            url = f"{resolved_base}/api/chat"
+            url = f"{safe_base}/api/chat"
             headers = {"Content-Type": "application/json"}
             if api_key:
                 headers["Authorization"] = f"Bearer {api_key}"
@@ -145,7 +209,7 @@ async def request_ai_diagnosis(
             if resp.status_code == 404:
                 return await _call_openai_compatible(
                     client=client,
-                    url=_openai_chat_url(resolved_base),
+                    url=_openai_chat_url(safe_base),
                     model=model,
                     system_prompt=system_prompt,
                     user_content=user_content,

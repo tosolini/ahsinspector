@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from urllib.parse import urlparse
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -20,6 +21,7 @@ class Settings(BaseSettings):
     enable_ai_diagnostics: bool = False
     ai_provider: str = "ollama"
     ai_base_url: str = "http://host.docker.internal:11434"
+    ai_allowed_hosts: str = ""
     ai_model: str = "llama3.1"
     ai_api_key: str = ""
     ai_max_events: int = 40
@@ -32,6 +34,18 @@ class Settings(BaseSettings):
     @property
     def locales_list(self) -> list[str]:
         return [loc.strip() for loc in self.supported_locales.split(",") if loc.strip()]
+
+    @property
+    def ai_allowed_hosts_set(self) -> set[str]:
+        hosts = {"host.docker.internal", "localhost", "127.0.0.1", "api.openai.com"}
+        configured = urlparse(self.ai_base_url.strip()).hostname
+        if configured:
+            hosts.add(configured.lower())
+        for raw in self.ai_allowed_hosts.split(","):
+            h = raw.strip().lower()
+            if h:
+                hosts.add(h)
+        return hosts
 
 
 @lru_cache

@@ -68,6 +68,7 @@ docker compose run --rm backend python -m app.parser.cli /samples/your_server.ah
 | `ENABLE_AI_DIAGNOSTICS` | `false` | Server-side gate for `/api/ai/*` endpoints (`false` = HTTP `403`) |
 | `AI_PROVIDER` | `ollama` | Default provider (`ollama` or `openai-compatible`) |
 | `AI_BASE_URL` | `http://host.docker.internal:11434` | Default LLM endpoint base URL |
+| `AI_ALLOWED_HOSTS` | *(empty)* | Optional comma-separated extra host allowlist for AI SSRF protection (`host.docker.internal`, `localhost`, `127.0.0.1`, `api.openai.com`, and `AI_BASE_URL` host are always allowed) |
 | `AI_MODEL` | `llama3.1` | Default model identifier |
 | `AI_API_KEY` | *(empty)* | Optional default API key (never exposed to `/api/health`) |
 | `AI_MAX_EVENTS` | `40` | Max deduplicated faults sent to LLM |

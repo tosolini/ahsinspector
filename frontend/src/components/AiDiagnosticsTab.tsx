@@ -190,10 +190,20 @@ export function AiDiagnosticsTab({ data, locale, aiEnabled, aiDefaults, t }: Pro
 
   const handleProviderChange = (next: "ollama" | "openai-compatible") => {
     setProvider(next);
-    if (next === "ollama" && baseUrl.includes("openai.com")) {
+    let parsed: URL | null = null;
+    try {
+      parsed = new URL(baseUrl.trim());
+    } catch {
+      parsed = null;
+    }
+    if (
+      next === "ollama" &&
+      parsed &&
+      (parsed.hostname === "api.openai.com" || parsed.hostname.endsWith(".openai.com"))
+    ) {
       setBaseUrl("http://host.docker.internal:11434");
       setModel("llama3.1");
-    } else if (next === "openai-compatible" && baseUrl.includes("11434")) {
+    } else if (next === "openai-compatible" && parsed?.port === "11434") {
       setBaseUrl("https://api.openai.com/v1");
       setModel("gpt-4o-mini");
     }

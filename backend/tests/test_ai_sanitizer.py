@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 
+import pytest
 from fastapi.testclient import TestClient
 
-from app.ai.client import _openai_chat_url, resolve_base_url
+from app.ai.client import _openai_chat_url, resolve_base_url, sanitize_ai_base_url
 from app.ai.sanitizer import build_ai_context_payload
 from app.config import get_settings
 from app.main import app
@@ -235,3 +236,57 @@ def test_docker_loopback_and_openai_v1_url_resolution() -> None:
         _openai_chat_url("http://host.docker.internal:11434")
         == "http://host.docker.internal:11434/v1/chat/completions"
     )
+
+
+def test_ai_ssrf_allowlist_blocks_arbitrary_hosts_and_allows_trusted(monkeypatch) -> None:
+    # Trusted hosts succeed and return reconstructed canonical URLs
+    assert (
+        sanitize_ai_base_url("http://127.0.0.1:11434/", in_docker=True)
+        == "http://host.docker.internal:11434"
+    )
+    assert (
+        sanitize_ai_base_url("https://api.openai.com/v1/", in_docker=True)
+        == "https://api.openai.com/v1"
+    )
+    assert (
+        sanitize_ai_base_url(
+            "https://llm.internal.example:8443/v1",
+            allowed_hosts={"llm.internal.example"},
+            in_docker=True,
+        )
+        == "https://llm.internal.example:8443/v1"
+    )
+
+    # Arbitrary/metadata/non-http/credential/query URLs must be rejected
+    for bad_url in (
+        "http://169.254.169.254/latest/meta-data/",
+        "http://evil.example.com/v1",
+        "file:///etc/passwd",
+        "http://api.openai.com/v1",  # api.openai.com requires https
+        "https://user:pass@api.openai.com/v1",
+        "https://api.openai.com/v1?x=1",
+        "https://api.openai.com/v1/../admin",
+    ):
+        with pytest.raises(ValueError):
+            sanitize_ai_base_url(bad_url, in_docker=True)
+
+    # End-to-end API rejection returns HTTP 400
+    monkeypatch.setenv("ENABLE_AI_DIAGNOSTICS", "true")
+    get_settings.cache_clear()
+    try:
+        res = _synthetic_result().model_dump()
+        resp = client.post(
+            "/api/ai/analyze",
+            json={
+                "analysis": res,
+                "anonymize": True,
+                "lang": "en",
+                "provider": "openai-compatible",
+                "base_url": "http://169.254.169.254/latest/meta-data/",
+                "model": "gpt-4o-mini",
+            },
+        )
+        assert resp.status_code == 400
+    finally:
+        monkeypatch.delenv("ENABLE_AI_DIAGNOSTICS", raising=False)
+        get_settings.cache_clear()

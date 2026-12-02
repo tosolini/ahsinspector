@@ -8,7 +8,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
-from app.ai.client import request_ai_diagnosis
+from app.ai.client import request_ai_diagnosis, sanitize_ai_base_url
 from app.ai.sanitizer import build_ai_context_payload
 from app.config import Settings, get_settings
 from app.models.ahs import AhsAnalysisResult
@@ -83,13 +83,18 @@ async def run_ai_analysis(
         )
 
     try:
+        safe_base_url = sanitize_ai_base_url(
+            base_url,
+            allowed_hosts=settings.ai_allowed_hosts_set,
+        )
         diagnosis = await request_ai_diagnosis(
             payload=built["payload"],
             provider=provider,
-            base_url=base_url,
+            base_url=safe_base_url,
             model=model,
             api_key=api_key or None,
             lang=req.lang,
+            allowed_hosts=settings.ai_allowed_hosts_set,
         )
     except httpx.HTTPStatusError as exc:
         if exc.response.status_code == 401:
@@ -102,12 +107,12 @@ async def run_ai_analysis(
             ) from exc
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"LLM provider returned HTTP {exc.response.status_code}: {exc.response.text[:300]}",
+            detail=f"LLM provider returned HTTP {exc.response.status_code}.",
         ) from exc
     except httpx.RequestError as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Failed to reach LLM provider at {base_url}: {exc}",
+            detail="Failed to reach the configured LLM provider.",
         ) from exc
     except ValueError as exc:
         raise HTTPException(
