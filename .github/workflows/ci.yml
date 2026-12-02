@@ -14,7 +14,7 @@ jobs:
     name: backend-tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build backend image & run pytest
         run: |
           docker build -t ahs-backend-ci ./backend
@@ -24,7 +24,7 @@ jobs:
     name: frontend-build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build frontend & run resolver tests
         run: |
           docker build --target builder -t ahs-frontend-builder ./frontend
@@ -35,7 +35,7 @@ jobs:
     name: security-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run Trivy filesystem, misconfig & secret scan
         run: |
           docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:latest fs \
