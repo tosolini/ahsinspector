@@ -107,7 +107,8 @@ Real `.ahs` tests in `backend/tests/test_parser_samples.py` run automatically if
 
 ## Credits & License
 
-- Container and Black-Box Kaitai Struct definitions (`backend/schemas/ahs.ksy`, `backend/schemas/ahsbb.ksy`) are derived from [`paladin-projects/ahsbb`](https://github.com/paladin-projects/ahsbb) (licensed under **GPL-3.0-or-later**, see [backend/schemas/LICENSE.ahsbb](backend/schemas/LICENSE.ahsbb)), with iLO 4 `0x0d08`/`0x0d09` extensions added in this project.
+- **License**: This project is licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — see [LICENSE](LICENSE).
+- Container and Black-Box Kaitai Struct definitions (`backend/schemas/ahs.ksy`, `backend/schemas/ahsbb.ksy`) are derived from [`paladin-projects/ahsbb`](https://github.com/paladin-projects/ahsbb) (licensed under **GPL-3.0-or-later**, see [backend/schemas/LICENSE.ahsbb](backend/schemas/LICENSE.ahsbb)).
 - Offline HPE/HP front & rear rack-elevation reference images in `frontend/public/server-images/` and metadata in `frontend/src/data/serverImageCatalog.json` are sourced from [`netbox-community/devicetype-library`](https://github.com/netbox-community/devicetype-library) (licensed under **CC0-1.0**). Refresh locally with:
   ```bash
   uv run --with pyyaml --with pillow python3 scripts/sync_netbox_images.py

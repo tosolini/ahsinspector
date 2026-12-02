@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a parser issue, UI bug, or Docker runtime error
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy Notice**: **NEVER** attach raw `.ahs` files, serial numbers, hostnames, IP addresses, or `CUST_INFO.DAT` contents to public issues.
+        For security vulnerabilities, please use [Private Vulnerability Reporting](https://github.com/tosolini/ahsinspector/security/advisories/new).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Backend / AHS Parser
+        - Frontend / Web UI
+        - AI Diagnostics
+        - Docker / Nginx
+    validations:
+      required: true
+  - type: input
+    id: ilo_gen
+    attributes:
+      label: Server Model & iLO Generation (if applicable)
+      placeholder: "e.g., ProLiant DL360 Gen11 / iLO 6"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start stack with `docker compose up -d`
+        2. Upload anonymized / synthetic log or navigate to...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs / Parser Warnings
+      description: Paste only sanitized logs or `parser_warnings` (remove serials, hostnames, IPs, emails).
+      render: text
+  - type: checkboxes
+    id: sanitization_check
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: I confirm I have NOT attached raw `.ahs` files or sensitive customer data.
+          required: true

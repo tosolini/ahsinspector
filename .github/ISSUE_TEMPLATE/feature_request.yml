@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest a new capability, parser enhancement, or UI improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: What hardware diagnostic workflow or parser gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should this work while keeping the app 100% offline-first?
+    validations:
+      required: true
+  - type: checkboxes
+    id: offline_check
+    attributes:
+      label: Offline & License Alignment
+      options:
+        - label: This proposal preserves the 100% offline-first guarantee (zero external runtime calls).
+          required: true

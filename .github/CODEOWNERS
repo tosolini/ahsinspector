@@ -1,0 +1,11 @@
+# Default repository owner for all Pull Requests
+* @tosolini
+
+# Security & infrastructure files
+/.github/ @tosolini
+/SECURITY.md @tosolini
+/docker-compose.yml @tosolini
+/backend/Dockerfile @tosolini
+/frontend/Dockerfile @tosolini
+/frontend/nginx.conf @tosolini
+/frontend/security-headers.conf @tosolini
