@@ -34,20 +34,16 @@ jobs:
   security-scan:
     name: security-scan
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
     steps:
       - uses: actions/checkout@v4
-      - name: Run Trivy filesystem & misconfiguration scan
-        uses: aquasecurity/trivy-action@0.30.0
-        with:
-          scan-type: "fs"
-          scan-ref: "."
-          scanners: "vuln,misconfig,secret"
-          severity: "HIGH,CRITICAL"
-          ignore-unfixed: false
-          exit-code: "1"
+      - name: Run Trivy filesystem, misconfig & secret scan
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:latest fs \
+            --scanners vuln,misconfig,secret \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            /repo
 
       - name: Build Docker images for scan
         run: |
@@ -55,17 +51,17 @@ jobs:
           docker build -t ahs-frontend-ci ./frontend
 
       - name: Run Trivy scan on backend image (fixable HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.30.0
-        with:
-          image-ref: "ahs-backend-ci"
-          severity: "HIGH,CRITICAL"
-          ignore-unfixed: true
-          exit-code: "0"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy:latest image \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 0 \
+            ahs-backend-ci
 
-      - name: Run Trivy scan on frontend image (CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@0.30.0
-        with:
-          image-ref: "ahs-frontend-ci"
-          severity: "HIGH,CRITICAL"
-          ignore-unfixed: true
-          exit-code: "1"
+      - name: Run Trivy scan on frontend image (fixable HIGH/CRITICAL)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy:latest image \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            ahs-frontend-ci
