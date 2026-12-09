@@ -21,7 +21,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "8000:8000"
+      - "8005:8000"
     healthcheck:
       test:
         [
@@ -44,5 +44,5 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "3000:8080"
+      - "3005:8080"
     restart: unless-stopped
