@@ -250,7 +250,7 @@ export function App() {
                 t={t}
               />
             )}
-            {activeTab === "ai" && (
+            <div className={activeTab === "ai" ? undefined : "hidden"} aria-hidden={activeTab !== "ai"}>
               <AiDiagnosticsTab
                 data={result}
                 locale={locale}
@@ -258,7 +258,7 @@ export function App() {
                 aiDefaults={aiDefaults}
                 t={t}
               />
-            )}
+            </div>
           </>
         )}
       </main>
