@@ -1,0 +1,42 @@
+services:
+  backend:
+    image: ghcr.io/tosolini/ahsinspector-backend:${IMAGE_TAG:-latest}
+    container_name: ahs-inspector-backend
+    environment:
+      - DEFAULT_LOCALE=${DEFAULT_LOCALE:-en}
+      - SUPPORTED_LOCALES=${SUPPORTED_LOCALES:-en,it}
+      - ENABLE_AI_DIAGNOSTICS=${ENABLE_AI_DIAGNOSTICS:-false}
+      - AI_PROVIDER=${AI_PROVIDER:-ollama}
+      - AI_BASE_URL=${AI_BASE_URL:-http://host.docker.internal:11434}
+      - AI_ALLOWED_HOSTS=${AI_ALLOWED_HOSTS:-}
+      - AI_MODEL=${AI_MODEL:-llama3.1}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - AI_MAX_EVENTS=${AI_MAX_EVENTS:-40}
+      - AI_MAX_CHARS=${AI_MAX_CHARS:-12000}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-250}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-8005}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/tosolini/ahsinspector-frontend:${IMAGE_TAG:-latest}
+    container_name: ahs-inspector-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3005}:8080"
+    restart: unless-stopped

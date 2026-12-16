@@ -35,16 +35,21 @@ Self-hosted, offline-first web application and CLI for inspecting **HPE Active H
    cp .env.example .env
    ```
 
-2. Build and start the stack:
+2. **Production** (uses pre-built public images from GitHub Container Registry):
    ```bash
-   docker compose up --build -d
-   # or, on standalone docker-compose v2/v5:
-   docker-compose up --build -d
+   docker compose -f docker-compose.prod.yaml pull
+   docker compose -f docker-compose.prod.yaml up -d
+   ```
+   *(You can pin a specific release tag via `IMAGE_TAG=v1.0.0 docker compose -f docker-compose.prod.yaml up -d`.)*
+
+3. **Development** (local build with hot-reload for backend & Vite frontend):
+   ```bash
+   docker compose -f docker-compose.dev.yaml up --build -d
    ```
 
-3. Open the web app:
-   - **Web UI**: `http://localhost:3000`
-   - **Backend API & Docs**: `http://localhost:8000/docs`
+4. Open the web app:
+   - **Web UI**: `http://localhost:3005`
+   - **Backend API & Docs**: `http://localhost:8005/docs`
 
 ---
 

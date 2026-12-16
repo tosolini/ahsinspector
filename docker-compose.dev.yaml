@@ -1,0 +1,58 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ahs-inspector-backend-dev
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      - DEFAULT_LOCALE=${DEFAULT_LOCALE:-en}
+      - SUPPORTED_LOCALES=${SUPPORTED_LOCALES:-en,it}
+      - ENABLE_AI_DIAGNOSTICS=${ENABLE_AI_DIAGNOSTICS:-false}
+      - AI_PROVIDER=${AI_PROVIDER:-ollama}
+      - AI_BASE_URL=${AI_BASE_URL:-http://host.docker.internal:11434}
+      - AI_ALLOWED_HOSTS=${AI_ALLOWED_HOSTS:-}
+      - AI_MODEL=${AI_MODEL:-llama3.1}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - AI_MAX_EVENTS=${AI_MAX_EVENTS:-40}
+      - AI_MAX_CHARS=${AI_MAX_CHARS:-12000}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-250}
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/tests:/app/tests
+      - ./samples:/samples:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-8005}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: builder
+    container_name: ahs-inspector-frontend-dev
+    command: ["npm", "run", "dev"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+    ports:
+      - "${FRONTEND_PORT:-3005}:3000"
+    restart: unless-stopped
