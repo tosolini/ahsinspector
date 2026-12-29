@@ -11,7 +11,7 @@ from app.api.snmp_routes import router as snmp_router
 
 app = FastAPI(
     title="AHS Inspector API",
-    version="0.1.0",
+    version="0.1.1",
     description="Offline-first HPE Active Health System (.ahs) diagnostic analyzer",
 )
 

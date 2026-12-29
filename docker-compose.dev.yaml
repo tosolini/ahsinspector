@@ -65,3 +65,9 @@ services:
     ports:
       - "${FRONTEND_PORT:-3005}:3000"
     restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 192.168.16.0/20

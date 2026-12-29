@@ -1,4 +1,4 @@
-# AHS Inspector `v0.1.0`
+# AHS Inspector `v0.1.1`
 
 Self-hosted, offline-first web application and CLI for inspecting **HPE Active Health System (`.ahs`)** diagnostic logs exported from **iLO 4, iLO 5, and iLO 6** servers — with optional **live SNMP reconciliation (`v1` / `v2c` / `v3`)** and **privacy-first AI Diagnostics**.
 
