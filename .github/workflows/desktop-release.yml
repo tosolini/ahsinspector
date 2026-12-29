@@ -80,7 +80,7 @@ jobs:
           curl -fsSL \
             "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/${KSC_VERSION}/kaitai-struct-compiler-${KSC_VERSION}.zip" \
             -o "${RUNNER_TEMP}/ksc.zip"
-          python -c "import zipfile; zipfile.ZipFile('${RUNNER_TEMP}/ksc.zip').extractall('${KSC_DIR}')"
+          python -c "import os, zipfile; t = os.environ['RUNNER_TEMP']; zipfile.ZipFile(os.path.join(t, 'ksc.zip')).extractall(os.path.join(t, 'ksc'))"
           BIN_DIR="${KSC_DIR}/kaitai-struct-compiler-${KSC_VERSION}/bin"
           chmod +x "${BIN_DIR}/kaitai-struct-compiler" || true
           echo "${BIN_DIR}" >> "${GITHUB_PATH}"
@@ -132,7 +132,7 @@ jobs:
           import urllib.request
 
           exe_name = "ahs-backend.exe" if os.name == "nt" else "ahs-backend"
-          exe_path = os.path.join("src-tauri", "resources", "sidecar", exe_name)
+          exe_path = os.path.abspath(os.path.join("src-tauri", "resources", "sidecar", exe_name))
           assert os.path.isfile(exe_path), f"Sidecar not found at {exe_path}"
 
           with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
