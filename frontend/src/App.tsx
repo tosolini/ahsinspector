@@ -13,6 +13,7 @@ import {
   Network,
   RotateCcw,
   Server,
+  Settings,
   Upload,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -25,6 +26,7 @@ import {
 import { AiDiagnosticsTab } from "./components/AiDiagnosticsTab";
 import { ArtifactInspector } from "./components/ArtifactInspector";
 import { CreditsModal } from "./components/CreditsModal";
+import { DesktopSettingsModal } from "./components/DesktopSettingsModal";
 import { EventExplorer } from "./components/EventExplorer";
 import { type EventFilterPreset, HealthCockpit } from "./components/HealthCockpit";
 import { InventoryView } from "./components/InventoryView";
@@ -50,6 +52,8 @@ export function App() {
   const [snmpEnabled, setSnmpEnabled] = useState<boolean>(false);
   const [snmpDefaults, setSnmpDefaults] = useState<SnmpDefaults | undefined>(undefined);
   const [snmpOpen, setSnmpOpen] = useState<boolean>(false);
+  const [desktopMode, setDesktopMode] = useState<boolean>(false);
+  const [desktopSettingsOpen, setDesktopSettingsOpen] = useState<boolean>(false);
   const [originalResult, setOriginalResult] = useState<AhsAnalysisResult | null>(null);
   const [result, setResult] = useState<AhsAnalysisResult | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("overview");
@@ -90,6 +94,7 @@ export function App() {
       setAiDefaults(h.ai_defaults);
       setSnmpEnabled(Boolean(h.snmp_enabled));
       setSnmpDefaults(h.snmp_defaults);
+      setDesktopMode(Boolean(h.desktop_mode));
       if (!localStorage.getItem("ahs_locale")) {
         setLocale(detectInitialLocale(h.default_locale));
       }
@@ -319,6 +324,18 @@ export function App() {
               {locale}
             </button>
 
+            {desktopMode && (
+              <button
+                type="button"
+                onClick={() => setDesktopSettingsOpen(true)}
+                title={t("desktopSettingsBtn")}
+                aria-label={t("desktopSettingsBtn")}
+                className="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-emerald-400 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <Settings className="w-4 h-4 shrink-0" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setCreditsOpen(true)}
@@ -406,6 +423,19 @@ export function App() {
       </main>
 
       <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} t={t} />
+      {desktopMode && (
+        <DesktopSettingsModal
+          open={desktopSettingsOpen}
+          onClose={() => setDesktopSettingsOpen(false)}
+          aiEnabled={aiEnabled}
+          snmpEnabled={snmpEnabled}
+          onChange={(next) => {
+            setAiEnabled(next.ai_enabled);
+            setSnmpEnabled(next.snmp_enabled);
+          }}
+          t={t}
+        />
+      )}
       {result && snmpEnabled && (
         <SnmpWizardModal
           open={snmpOpen}

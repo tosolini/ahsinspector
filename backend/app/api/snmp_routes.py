@@ -7,7 +7,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
-from app.config import Settings, get_settings
+from app.config import Settings, get_effective_snmp_enabled, get_settings
 from app.models.ahs import AhsAnalysisResult
 from app.models.snmp import (
     SnmpComparisonResult,
@@ -38,7 +38,7 @@ class SnmpCompareRequest(BaseModel):
 
 def _require_snmp_enabled() -> Settings:
     settings = get_settings()
-    if not settings.enable_snmp_check:
+    if not get_effective_snmp_enabled(settings):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=(

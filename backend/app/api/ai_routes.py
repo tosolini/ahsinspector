@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.ai.client import request_ai_diagnosis, sanitize_ai_base_url
 from app.ai.sanitizer import build_ai_context_payload
-from app.config import Settings, get_settings
+from app.config import Settings, get_effective_ai_enabled, get_settings
 from app.models.ahs import AhsAnalysisResult
 
 router = APIRouter(prefix="/api/ai", tags=["ai"])
@@ -33,7 +33,7 @@ class AiAnalyzeRequest(AiPreviewRequest):
 
 def _require_ai_enabled() -> Settings:
     settings = get_settings()
-    if not settings.enable_ai_diagnostics:
+    if not get_effective_ai_enabled(settings):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=(

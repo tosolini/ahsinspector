@@ -10,8 +10,14 @@ from pathlib import Path
 from anyio import to_thread
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import Response
+from pydantic import BaseModel
 
-from app.config import get_settings
+from app.config import (
+    get_effective_ai_enabled,
+    get_effective_snmp_enabled,
+    get_settings,
+    set_desktop_overrides,
+)
 from app.i18n import resolve_locale
 from app.models.ahs import AhsAnalysisResult
 from app.parser.service import parse_ahs_file
@@ -23,16 +29,24 @@ logger = logging.getLogger(__name__)
 CHUNK_SIZE = 1024 * 1024  # 1 MiB streaming chunks
 
 
+class DesktopSettingsUpdate(BaseModel):
+    """Runtime-only feature toggles for Tauri desktop mode."""
+
+    ai_enabled: bool | None = None
+    snmp_enabled: bool | None = None
+
+
 @router.get("/health")
 def health() -> dict[str, object]:
     """Return service readiness, locale defaults, upload limit, and AI toggle state."""
     settings = get_settings()
     return {
         "status": "ok",
+        "desktop_mode": settings.desktop_mode,
         "default_locale": resolve_locale(settings.default_locale),
         "supported_locales": settings.locales_list,
         "max_upload_mb": settings.max_upload_mb,
-        "ai_enabled": settings.enable_ai_diagnostics,
+        "ai_enabled": get_effective_ai_enabled(settings),
         "ai_defaults": {
             "provider": settings.ai_provider,
             "base_url": settings.ai_base_url,
@@ -40,13 +54,28 @@ def health() -> dict[str, object]:
             "max_events": settings.ai_max_events,
             "max_chars": settings.ai_max_chars,
         },
-        "snmp_enabled": settings.enable_snmp_check,
+        "snmp_enabled": get_effective_snmp_enabled(settings),
         "snmp_defaults": {
             "port": settings.snmp_default_port,
             "timeout": settings.snmp_timeout_seconds,
             "retries": settings.snmp_max_retries,
         },
     }
+
+
+@router.post("/desktop/settings")
+def update_desktop_settings(payload: DesktopSettingsUpdate) -> dict[str, bool]:
+    """Toggle AI Diagnostics and SNMP Check at runtime in desktop mode only."""
+    settings = get_settings()
+    if not settings.desktop_mode:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Desktop settings are only available when AHS_DESKTOP_MODE=true.",
+        )
+    return set_desktop_overrides(
+        ai_enabled=payload.ai_enabled,
+        snmp_enabled=payload.snmp_enabled,
+    )
 
 
 @router.post("/analyze", response_model=AhsAnalysisResult)

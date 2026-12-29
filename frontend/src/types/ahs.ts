@@ -25,6 +25,7 @@ export interface HealthResponse {
   ai_defaults?: AiDefaults;
   snmp_enabled?: boolean;
   snmp_defaults?: SnmpDefaults;
+  desktop_mode?: boolean;
 }
 
 export type SnmpVersion = "1" | "2c" | "3";

@@ -1,0 +1,11 @@
+# Desktop sidecar runtime + PyInstaller dependencies (Python 3.15 target)
+fastapi>=0.168.3,<1.0.0
+uvicorn>=0.58.0,<1.0.0
+uvloop>=0.21.0; sys_platform != "win32"
+pydantic>=2.14.4,<3.0.0
+pydantic-settings>=2.16.4,<3.0.0
+python-multipart>=0.0.37
+kaitaistruct>=0.11,<0.12
+httpx>=0.29.0,<1.0.0
+pysnmp>=7.1,<8.0
+pyinstaller>=6.10.0,<7.0.0
