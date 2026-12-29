@@ -175,7 +175,7 @@ desktop-sidecar-linux: ## Build Linux PyInstaller --onedir sidecar inside Docker
 desktop-build-native: ## Build Tauri app natively on current OS (requires rustc, cargo, ksc, python3)
 	@command -v cargo >/dev/null 2>&1 || (echo "Error: cargo/rustc not installed. Use 'make desktop-release-ci' for cloud builds." && exit 1)
 	@command -v ksc >/dev/null 2>&1 || (echo "Error: kaitai-struct-compiler (ksc) not installed." && exit 1)
-	cd frontend && npm ci && npm run build
+	cd frontend && npm install --no-audit --no-fund && npm run build
 	python3 backend/build_sidecar.py --out src-tauri/resources/sidecar
 	cd src-tauri && cargo tauri build
 
