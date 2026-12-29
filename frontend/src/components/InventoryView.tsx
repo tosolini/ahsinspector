@@ -270,7 +270,15 @@ export function InventoryView({ inventory, t }: Props) {
                 <tr key={`${fw.name}-${fw.version}-${i}`} className="hover:bg-slate-50">
                   <td className="py-2.5 px-4 font-medium text-slate-900">{fw.name}</td>
                   <td className="py-2.5 px-4 font-mono text-xs text-slate-800">{fw.version}</td>
-                  <td className="py-2.5 px-4 text-xs text-slate-500 font-mono">{fw.source}</td>
+                  <td className="py-2.5 px-4 text-xs font-mono">
+                    {fw.source.includes("SNMP Live") ? (
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold">
+                        {fw.source}
+                      </span>
+                    ) : (
+                      <span className="text-slate-500">{fw.source}</span>
+                    )}
+                  </td>
                 </tr>
               ))}
               {filteredFw.length === 0 && (

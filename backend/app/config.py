@@ -27,6 +27,17 @@ class Settings(BaseSettings):
     ai_max_events: int = 40
     ai_max_chars: int = 12000
 
+    # Optional Live SNMP Verification & Reconciliation Wizard
+    enable_snmp_check: bool = False
+    snmp_allowed_cidrs: str = ""
+    snmp_allowed_hosts: str = ""
+    snmp_blocked_cidrs: str = ""
+    snmp_community: str = "public"
+    snmp_default_port: int = 161
+    snmp_timeout_seconds: float = 3.0
+    snmp_max_retries: int = 1
+    snmp_max_walk_rows: int = 250
+
     @property
     def max_upload_bytes(self) -> int:
         return max(1, self.max_upload_mb) * 1024 * 1024

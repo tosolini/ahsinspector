@@ -40,6 +40,12 @@ def health() -> dict[str, object]:
             "max_events": settings.ai_max_events,
             "max_chars": settings.ai_max_chars,
         },
+        "snmp_enabled": settings.enable_snmp_check,
+        "snmp_defaults": {
+            "port": settings.snmp_default_port,
+            "timeout": settings.snmp_timeout_seconds,
+            "retries": settings.snmp_max_retries,
+        },
     }
 
 
