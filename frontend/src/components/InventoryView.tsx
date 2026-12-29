@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowRight,
   Cpu,
   HardDrive,
   MemoryStick,
@@ -61,6 +62,14 @@ function KeyValueTable({
       </table>
     </div>
   );
+}
+
+function parseIloFwEntry(raw: string): { version: string; date: string | null } {
+  const m = raw.match(/^(?:iLO\s*\d+\s+)?(v?\d+(?:\.\d+)+(?:p\d+)?)\s+(?:built\s+on\s+)?(.+)$/i);
+  if (m) {
+    return { version: m[1].trim(), date: m[2].trim() };
+  }
+  return { version: raw.trim(), date: null };
 }
 
 export function InventoryView({ inventory, t }: Props) {
@@ -160,9 +169,57 @@ export function InventoryView({ inventory, t }: Props) {
             </div>
 
             {ilo.firmware_history && ilo.firmware_history.length > 1 && (
-              <div className="text-xs text-slate-600">
-                <span className="font-semibold text-slate-700">{t("iloFwHistory")}: </span>
-                <span className="font-mono">{ilo.firmware_history.join(" → ")}</span>
+              <div className="pt-3 border-t border-slate-100">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <span className="text-xs font-semibold text-slate-600">{t("iloFwHistory")}</span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono text-[10px] tabular-nums">
+                    {ilo.firmware_history.length}
+                  </span>
+                </div>
+                <ol className="flex flex-wrap items-center gap-1.5">
+                  {ilo.firmware_history.map((raw, idx) => {
+                    const parsed = parseIloFwEntry(raw);
+                    const isLatest =
+                      idx === ilo.firmware_history!.length - 1 ||
+                      (Boolean(ilo.firmware_version) && raw.trim() === ilo.firmware_version!.trim());
+                    return (
+                      <li key={`${raw}-${idx}`} className="flex items-center gap-1.5">
+                        {idx > 0 && (
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-300 shrink-0" aria-hidden="true" />
+                        )}
+                        <div
+                          title={raw}
+                          className={`px-3 py-1.5 rounded-lg border whitespace-nowrap ${
+                            isLatest
+                              ? "bg-emerald-50/80 border-emerald-200 text-emerald-950"
+                              : "bg-slate-50/90 border-slate-200/80 text-slate-700"
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono text-xs font-semibold tabular-nums">
+                              {parsed.version}
+                            </span>
+                            {isLatest && (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-px rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-medium leading-tight">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                                {t("iloFwCurrent")}
+                              </span>
+                            )}
+                          </div>
+                          {parsed.date && (
+                            <div
+                              className={`text-[10px] font-mono tabular-nums mt-0.5 ${
+                                isLatest ? "text-emerald-700/80" : "text-slate-400"
+                              }`}
+                            >
+                              {parsed.date}
+                            </div>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
             )}
 
