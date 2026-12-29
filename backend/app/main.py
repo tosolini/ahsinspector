@@ -15,7 +15,7 @@ from app.config import get_settings
 
 app = FastAPI(
     title="AHS Inspector API",
-    version="0.1.1",
+    version="0.2.0",
     description="Offline-first HPE Active Health System (.ahs) diagnostic analyzer",
 )
 
