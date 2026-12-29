@@ -1,0 +1,267 @@
+name: Desktop Release (Tauri)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  KSC_VERSION: "0.11"
+  PYTHON_VERSION: "3.15"
+  NODE_VERSION: "22"
+
+jobs:
+  build-desktop:
+    name: Build (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS-arm64
+            os: macos-latest
+            rust_target: aarch64-apple-darwin
+            artifact_name: ahs-inspector-macos-arm64
+          - label: Windows-x64
+            os: windows-latest
+            rust_target: x86_64-pc-windows-msvc
+            artifact_name: ahs-inspector-windows-x64
+          - label: Linux-x86_64
+            os: ubuntu-22.04
+            rust_target: x86_64-unknown-linux-gnu
+            artifact_name: ahs-inspector-linux-x86_64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Linux Tauri dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            curl \
+            file \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libxdo-dev \
+            patchelf \
+            wget
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Set up Java (for Kaitai Struct Compiler)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Kaitai Struct Compiler (${{ env.KSC_VERSION }})
+        shell: bash
+        run: |
+          set -euo pipefail
+          KSC_DIR="${RUNNER_TEMP}/ksc"
+          mkdir -p "${KSC_DIR}"
+          curl -fsSL \
+            "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/${KSC_VERSION}/kaitai-struct-compiler-${KSC_VERSION}.zip" \
+            -o "${RUNNER_TEMP}/ksc.zip"
+          python -c "import zipfile; zipfile.ZipFile('${RUNNER_TEMP}/ksc.zip').extractall('${KSC_DIR}')"
+          BIN_DIR="${KSC_DIR}/kaitai-struct-compiler-${KSC_VERSION}/bin"
+          chmod +x "${BIN_DIR}/kaitai-struct-compiler" || true
+          echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+          if [[ "${RUNNER_OS}" != "Windows" ]]; then
+            ln -sf "${BIN_DIR}/kaitai-struct-compiler" "${BIN_DIR}/ksc"
+          else
+            cp "${BIN_DIR}/kaitai-struct-compiler.bat" "${BIN_DIR}/ksc.bat"
+          fi
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Python desktop build dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -r backend/requirements-desktop.txt
+
+      - name: Build Python sidecar (--onedir)
+        shell: bash
+        run: |
+          python backend/build_sidecar.py --out src-tauri/resources/sidecar
+          ls -la src-tauri/resources/sidecar
+
+      - name: Smoke-test Python sidecar
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import secrets
+          import socket
+          import subprocess
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          exe_name = "ahs-backend.exe" if os.name == "nt" else "ahs-backend"
+          exe_path = os.path.join("src-tauri", "resources", "sidecar", exe_name)
+          assert os.path.isfile(exe_path), f"Sidecar not found at {exe_path}"
+
+          with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+              s.bind(("127.0.0.1", 0))
+              port = s.getsockname()[1]
+
+          token = secrets.token_hex(32)
+          env = os.environ.copy()
+          env.update(
+              {
+                  "AHS_HOST": "127.0.0.1",
+                  "AHS_PORT": str(port),
+                  "AHS_SESSION_TOKEN": token,
+                  "AHS_DESKTOP_MODE": "1",
+                  "ENABLE_AI_DIAGNOSTICS": "false",
+                  "ENABLE_SNMP_CHECK": "false",
+              }
+          )
+
+          base_url = f"http://127.0.0.1:{port}"
+          proc = subprocess.Popen(
+              [exe_path],
+              env=env,
+              stdin=subprocess.PIPE,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.STDOUT,
+              cwd=os.path.dirname(exe_path),
+          )
+
+          def http_json(method, path, body=None, headers=None):
+              hdrs = headers.copy() if headers else {}
+              data = None
+              if body is not None:
+                  data = json.dumps(body).encode("utf-8")
+                  hdrs["Content-Type"] = "application/json"
+              req = urllib.request.Request(base_url + path, data=data, headers=hdrs, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=3) as resp:
+                      return resp.status, json.loads(resp.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  return e.code, None
+
+          try:
+              # Wait for sidecar readiness (max 20s)
+              deadline = time.monotonic() + 20.0
+              ready = False
+              while time.monotonic() < deadline:
+                  if proc.poll() is not None:
+                      out = proc.stdout.read().decode("utf-8", errors="replace") if proc.stdout else ""
+                      raise RuntimeError(f"Sidecar exited early ({proc.returncode}):\n{out}")
+                  try:
+                      status, payload = http_json("GET", "/api/health", headers={"X-AHS-Token": token})
+                      if status == 200:
+                          ready = True
+                          break
+                  except Exception:
+                      pass
+                  time.sleep(0.2)
+              assert ready, "Timed out waiting for sidecar /api/health"
+
+              # 1. Missing token must return 401
+              status_unauth, _ = http_json("GET", "/api/health")
+              assert status_unauth == 401, f"Expected 401 without token, got {status_unauth}"
+
+              # 2. Valid token must return 200 with desktop defaults
+              status_ok, health = http_json("GET", "/api/health", headers={"X-AHS-Token": token})
+              assert status_ok == 200, f"Expected 200 with token, got {status_ok}"
+              assert health.get("desktop_mode") is True, f"Unexpected desktop_mode: {health}"
+              assert health.get("ai_enabled") is False, f"Expected ai_enabled=false: {health}"
+              assert health.get("snmp_enabled") is False, f"Expected snmp_enabled=false: {health}"
+
+              # 3. Toggle desktop settings on and restore off
+              status_on, toggled_on = http_json(
+                  "POST",
+                  "/api/desktop/settings",
+                  body={"ai_enabled": True, "snmp_enabled": True},
+                  headers={"X-AHS-Token": token},
+              )
+              assert status_on == 200, f"Expected 200 toggling settings on, got {status_on}"
+              assert toggled_on == {"ai_enabled": True, "snmp_enabled": True}, f"Unexpected toggle on response: {toggled_on}"
+
+              status_off, toggled_off = http_json(
+                  "POST",
+                  "/api/desktop/settings",
+                  body={"ai_enabled": False, "snmp_enabled": False},
+                  headers={"X-AHS-Token": token},
+              )
+              assert status_off == 200, f"Expected 200 restoring settings off, got {status_off}"
+              assert toggled_off == {"ai_enabled": False, "snmp_enabled": False}, f"Unexpected restore response: {toggled_off}"
+
+              # 4. Closing stdin must trigger graceful exit within 5s
+              assert proc.stdin is not None
+              proc.stdin.close()
+              exit_code = proc.wait(timeout=5.0)
+              print(f"Sidecar smoke test passed! Exited cleanly on stdin EOF (code={exit_code}).")
+          finally:
+              if proc.poll() is None:
+                  proc.kill()
+                  proc.wait(timeout=5.0)
+          PY
+
+      - name: Build unsigned Tauri desktop application
+        shell: bash
+        run: npx --yes @tauri-apps/cli@^2 build --target ${{ matrix.rust_target }}
+
+      - name: Upload desktop bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          if-no-files-found: error
+          path: |
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/dmg/*.dmg
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/nsis/*.exe
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/msi/*.msi
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/deb/*.deb
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/appimage/*.AppImage
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/rpm/*.rpm
+
+      - name: Attach installers to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/dmg/*.dmg
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/nsis/*.exe
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/msi/*.msi
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/deb/*.deb
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/appimage/*.AppImage
+            src-tauri/target/${{ matrix.rust_target }}/release/bundle/rpm/*.rpm
+          fail_on_unmatched_files: false

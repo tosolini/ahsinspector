@@ -23,6 +23,7 @@ import type {
   AiPreviewResponse,
   Locale,
 } from "../types/ahs";
+import { saveTextFile } from "../utils/runtime";
 
 interface Props {
   data: AhsAnalysisResult;
@@ -272,20 +273,14 @@ export function AiDiagnosticsTab({ data, locale, aiEnabled, aiDefaults, t }: Pro
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDownloadMd = () => {
+  const handleDownloadMd = async () => {
     if (!result) return;
-    const blob = new Blob([result.diagnosis_markdown], {
-      type: "text/markdown;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
     const stem = data.metadata.filename.replace(/\.ahs$/i, "") || "ahs";
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${stem}_ai_diagnosis_${locale}.md`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    await saveTextFile(
+      `${stem}_ai_diagnosis_${locale}.md`,
+      result.diagnosis_markdown,
+      "text/markdown;charset=utf-8"
+    );
   };
 
   return (
