@@ -23,9 +23,18 @@ def _norm_text(val: Any) -> str:
 
 def _norm_version(val: Any) -> str:
     s = _norm_text(val)
-    # Strip trailing release dates like "2.82 Feb 06 2023" or "P70 (05/24/2019)" for soft comparison
-    s = re.sub(r"\s*\([^)]*\)\s*", " ", s).strip()
-    return s
+    # Strip parenthesized release dates like "P70 (05/24/2019)" in O(n) without regex backtracking
+    out: list[str] = []
+    depth = 0
+    for ch in s:
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+            out.append(" ")
+        elif depth == 0:
+            out.append(ch)
+    return " ".join("".join(out).split())
 
 
 def _health_rank(val: Any) -> int | None:
