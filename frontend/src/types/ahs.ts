@@ -10,6 +10,12 @@ export interface AiDefaults {
   max_chars: number;
 }
 
+export interface SnmpDefaults {
+  port: number;
+  timeout: number;
+  retries: number;
+}
+
 export interface HealthResponse {
   status: string;
   default_locale: Locale;
@@ -17,6 +23,136 @@ export interface HealthResponse {
   max_upload_mb: number;
   ai_enabled: boolean;
   ai_defaults?: AiDefaults;
+  snmp_enabled?: boolean;
+  snmp_defaults?: SnmpDefaults;
+}
+
+export type SnmpVersion = "1" | "2c" | "3";
+export type SnmpAuthProtocol = "none" | "md5" | "sha" | "sha224" | "sha256" | "sha384" | "sha512";
+export type SnmpPrivProtocol = "none" | "des" | "aes" | "aes192" | "aes256";
+export type SnmpDiffStatus =
+  | "missing_in_ahs"
+  | "changed"
+  | "unchanged"
+  | "only_in_ahs"
+  | "unavailable"
+  | "new_event";
+export type SnmpDiffTransition = "fail_to_ok" | "ok_to_fail" | "changed" | "new";
+
+export interface SnmpCredentials {
+  version: SnmpVersion;
+  community: string;
+  username: string;
+  auth_protocol: SnmpAuthProtocol;
+  auth_key: string;
+  priv_protocol: SnmpPrivProtocol;
+  priv_key: string;
+}
+
+export interface SnmpScope {
+  system_ilo: boolean;
+  health: boolean;
+  cpus_memory: boolean;
+  storage: boolean;
+  nics: boolean;
+  power_thermal: boolean;
+  firmware: boolean;
+  iml_recent: boolean;
+}
+
+export interface SnmpTestResponse {
+  reachable: boolean;
+  latency_ms: number | null;
+  version_used: SnmpVersion | null;
+  sys_descr: string | null;
+  sys_name: string | null;
+  sys_object_id: string | null;
+  sys_uptime: string | null;
+  ilo_generation: string;
+  ilo_firmware_version: string | null;
+  server_model: string | null;
+  error_kind: string | null;
+  error_message: string | null;
+}
+
+export interface SnmpProbeStatus {
+  group: string;
+  status: "ok" | "empty" | "unsupported" | "timeout" | "auth_error" | "error";
+  items_found: number;
+  note: string | null;
+}
+
+export interface SnmpDiffEntry {
+  id: string;
+  section:
+    | "metadata"
+    | "health"
+    | "cpus"
+    | "memory"
+    | "storage"
+    | "power_thermal"
+    | "nics"
+    | "firmware"
+    | "iml";
+  key: string;
+  label: string;
+  status: SnmpDiffStatus;
+  transition: SnmpDiffTransition | null;
+  ahs_value: unknown;
+  snmp_value: unknown;
+  detail: string | null;
+  apply_supported: boolean;
+}
+
+export interface SnmpComparisonCounts {
+  missing_in_ahs: number;
+  changed: number;
+  unchanged: number;
+  only_in_ahs: number;
+  unavailable: number;
+  new_events: number;
+  fail_to_ok: number;
+  ok_to_fail: number;
+}
+
+export interface SnmpComparisonResult {
+  ahs_log_end: string | null;
+  snmp_checked_at: string;
+  version_used: SnmpVersion;
+  counts: SnmpComparisonCounts;
+  entries: SnmpDiffEntry[];
+  probes: SnmpProbeStatus[];
+  snapshot: {
+    checked_at: string;
+    version_used: SnmpVersion;
+    metadata: Record<string, unknown>;
+    ilo_status: Record<string, unknown>;
+    hardware: Record<string, Record<string, unknown>[]>;
+    firmware: Record<string, unknown>[];
+    iml_events: Record<string, unknown>[];
+    probes: SnmpProbeStatus[];
+    warnings: string[];
+  };
+}
+
+export interface SnmpEnrichmentEntry {
+  id: string;
+  section: string;
+  label: string;
+  status: string;
+  transition: string | null;
+  ahs_value: unknown;
+  snmp_value: unknown;
+}
+
+export interface SnmpEnrichmentSummary {
+  checked_at: string;
+  version_used: string;
+  applied_count: number;
+  fail_to_ok: number;
+  ok_to_fail: number;
+  new_events: number;
+  applied_entries: SnmpEnrichmentEntry[];
 }
 
 export interface AiPreviewResponse {
@@ -154,4 +290,5 @@ export interface AhsAnalysisResult {
   inventory: AhsInventory;
   artifacts: AhsArtifact[];
   parser_warnings: ParserWarning[];
+  snmp_enrichment?: SnmpEnrichmentSummary | null;
 }

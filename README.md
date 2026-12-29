@@ -1,6 +1,6 @@
-# AHS Inspector
+# AHS Inspector `v0.1.0`
 
-Self-hosted, offline-first web application and CLI for inspecting **HPE Active Health System (`.ahs`)** diagnostic logs exported from **iLO 4, iLO 5, and iLO 6** servers.
+Self-hosted, offline-first web application and CLI for inspecting **HPE Active Health System (`.ahs`)** diagnostic logs exported from **iLO 4, iLO 5, and iLO 6** servers — with optional **live SNMP reconciliation (`v1` / `v2c` / `v3`)** and **privacy-first AI Diagnostics**.
 
 > Built for privacy-sensitive environments: uploaded `.ahs` files are parsed in ephemeral temporary storage and deleted immediately after analysis, with zero external network calls required.
 
@@ -19,7 +19,12 @@ Self-hosted, offline-first web application and CLI for inspecting **HPE Active H
   - **Event Explorer**: full-text search, severity/source/class/state filters, chronological sorting, pagination, and expandable `raw_ref` details.
   - **Hardware & Firmware Inventory**: CPUs, DIMMs (with total RAM), Storage, Power/Thermal, NICs, PCIe Slots, and Firmware versions.
   - **Artifact Inspector**: inspect embedded files (`CUST_INFO.DAT`, `bcert.pkg`, `file.pkg`, `clist.pkg`, `counters.pkg`) as well as decompressed/decoded previews of `.zbb` black-box streams and dictionaries.
-  - **Export**: download complete normalized **JSON** or localized **Markdown** reports.
+  - **Export**: download complete normalized **JSON** or localized **Markdown** reports from the compact `Export` menu.
+- **Optional Live SNMP Check & Reconciliation Wizard (`iLO 4 / 5 / 6`)** *(disabled by default)*:
+  - Disabled server-side by default (`ENABLE_SNMP_CHECK=false`).
+  - Supports **SNMPv1**, **SNMPv2c**, and **SNMPv3** (`MD5`/`SHA`/`SHA-224`/`SHA-256`/`SHA-384`/`SHA-512` + `DES`/`AES-128`/`AES-192`/`AES-256`) using pure-Python `pysnmp` — credentials stay strictly in memory for the active session and are never persisted or exposed by `/api/health`.
+  - Verified against real **iLO 4**, **iLO 5**, and **iLO 6** hardware (`CPQSINFO`, `CPQSM2`, `CPQHLTH`, `CPQSTDEQ`, `CPQIDA` including Smart Array `P408i-a SR Gen10` & `HPE MR408i-o Gen11`, `CPQNIC`, `CPQHOST` firmware table, and tail-fetched **IML** events).
+  - 4-step Wizard compares static `.ahs` snapshot vs dynamic SNMP telemetry, highlighting **missing data**, **updated firmware/metadata**, **new IML events**, and **bidirectional status transitions (`Fail → OK` / `OK → Fail`)** as a reversible overlay directly in the **Health Cockpit** and **Priority Fault Detection**.
 - **Internationalization (`en` / `it`)**: Full English and Italian UI, CLI, Markdown export, and AI prompt support (`DEFAULT_LOCALE=en` or `it`, plus live UI switcher).
 - **Optional Privacy-First AI Diagnostics** *(disabled by default)*:
   - Disabled server-side by default (`ENABLE_AI_DIAGNOSTICS=false`).
@@ -78,6 +83,24 @@ docker compose run --rm backend python -m app.parser.cli /samples/your_server.ah
 | `AI_API_KEY` | *(empty)* | Optional default API key (never exposed to `/api/health`) |
 | `AI_MAX_EVENTS` | `40` | Max deduplicated faults sent to LLM |
 | `AI_MAX_CHARS` | `12000` | Max JSON payload size sent to LLM |
+| `ENABLE_SNMP_CHECK` | `false` | Server-side gate for `/api/snmp/*` endpoints (`false` = HTTP `403`) |
+| `SNMP_COMMUNITY` | `public` | Default server-side SNMPv1/v2c fallback community (never exposed to `/api/health`) |
+| `SNMP_ALLOWED_CIDRS` | *(empty)* | Empty allows RFC1918 private subnets (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`); set CIDRs to restrict further |
+| `SNMP_ALLOWED_HOSTS` | *(empty)* | Optional comma-separated extra hostnames/IPs explicitly allowed |
+| `SNMP_BLOCKED_CIDRS` | *(empty)* | Comma-separated blocked CIDRs, or `ALL` to block every SNMP target |
+| `SNMP_DEFAULT_PORT` | `161` | Default SNMP UDP port |
+| `SNMP_TIMEOUT_SECONDS` | `3.0` | Default per-request SNMP timeout (seconds) |
+| `SNMP_MAX_RETRIES` | `1` | Default SNMP retry count |
+| `SNMP_MAX_WALK_ROWS` | `250` | Max rows returned per SNMP table / newest IML tail fetch |
+
+### Enabling Optional Live SNMP Verification
+
+1. Set `ENABLE_SNMP_CHECK=true` in `.env` (and optionally adjust `SNMP_ALLOWED_CIDRS` / `SNMP_BLOCKED_CIDRS` / `SNMP_COMMUNITY`).
+2. Restart the stack:
+   ```bash
+   docker compose up -d --force-recreate
+   ```
+3. Upload an `.ahs` file, click **SNMP Check** in the top bar (or in the missing-data banner inside Health Cockpit), test the connection, run the comparison, and apply selected updates as a reversible `SNMP Live` overlay.
 
 ### Enabling Optional AI Diagnostics
 
@@ -105,7 +128,8 @@ Real `.ahs` tests in `backend/tests/test_parser_samples.py` run automatically if
 
 ## Known Parser Limitations
 
-- **iLO 4 (Gen8/Gen9)**: No Redfish JSON snapshots exist inside iLO 4 logs, so Storage and NIC sections remain empty (CPUs, DIMMs, PSUs via IPMI FRU, PCIe Slots, Firmware, IML, and IEL are decoded). High-frequency legacy telemetry structs (`class_0x2f`) remain opaque raw counts.
+- **iLO 4 (Gen8/Gen9)**: No Redfish JSON snapshots exist inside iLO 4 logs, so Storage and NIC sections remain empty from the `.ahs` file alone (CPUs, DIMMs, PSUs via IPMI FRU, PCIe Slots, Firmware, IML, and IEL are decoded). Enabling the optional **SNMP Check Wizard** retrieves live Smart Array storage, drives, NICs, firmware, and iLO version directly from the BMC. High-frequency legacy telemetry structs (`class_0x2f`) remain opaque raw counts.
+- **iLO 5 / 6 without HPE AMS**: Depending on hardware/firmware, the `CPQNIC` SNMP table may return empty when HPE Agentless Management Service (AMS) is not installed on the host OS; the Wizard surfaces this cleanly as a non-fatal hint.
 - **iLO 6 (Gen11)**: Newer artifacts (`HEALTH_FALLBACK_CONFIG.pkg`, `HEALTH_FALLBACK_HISTORY.pkg`, `eng_log_iml.pkg`) and `0x4c01` (`rde_text`) streams are surfaced in Artifact Inspector, while opaque telemetry structs are preserved without failing.
 - **`ilo_firmware_version`**: On logs where SMBIOS Type 216 or Redfish Manager does not emit an explicit iLO firmware string, this field may be `null` while `ilo_generation` is still inferred accurately.
 

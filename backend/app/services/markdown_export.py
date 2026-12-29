@@ -47,6 +47,11 @@ LABELS: dict[str, dict[str, str]] = {
         "warnings_title": "Parser Warnings",
         "no_warnings": "No parser warnings.",
         "truncated_note": "Showing first {shown} of {total} events.",
+        "snmp_title": "SNMP Live Verification & Reconciliation",
+        "snmp_checked_at": "Checked At (UTC)",
+        "snmp_version": "SNMP Version",
+        "snmp_applied": "Applied Updates",
+        "snmp_transition": "Transition",
     },
     "it": {
         "title": "Report Analisi HPE Active Health System",
@@ -89,6 +94,11 @@ LABELS: dict[str, dict[str, str]] = {
         "warnings_title": "Avvisi del Parser",
         "no_warnings": "Nessun avviso del parser.",
         "truncated_note": "Mostrati i primi {shown} di {total} eventi.",
+        "snmp_title": "Verifica Live SNMP e Riconciliazione",
+        "snmp_checked_at": "Verificato il (UTC)",
+        "snmp_version": "Versione SNMP",
+        "snmp_applied": "Aggiornamenti Applicati",
+        "snmp_transition": "Transizione",
     },
 }
 
@@ -189,6 +199,26 @@ def render_markdown_report(result: AhsAnalysisResult, lang: str | None = None) -
         lines.extend(["| Component | Version | Source |", "| --- | --- | --- |"])
         for fw in result.inventory.firmware:
             lines.append(f"| {_esc(fw.name)} | {_esc(fw.version)} | {_esc(fw.source)} |")
+
+    if result.snmp_enrichment and result.snmp_enrichment.applied_entries:
+        se = result.snmp_enrichment
+        lines.extend(
+            [
+                "",
+                f"## {L['snmp_title']}",
+                "",
+                f"- **{L['snmp_checked_at']}**: `{_esc(se.checked_at)}`",
+                f"- **{L['snmp_version']}**: `{_esc(se.version_used)}`",
+                f"- **{L['snmp_applied']}**: {se.applied_count} (Fail→OK: {se.fail_to_ok}, OK→Fail: {se.ok_to_fail}, New IML: {se.new_events})",
+                "",
+                f"| Section | Item | Status | {L['snmp_transition']} | AHS (Static) | SNMP (Live) |",
+                "| --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for item in se.applied_entries:
+            lines.append(
+                f"| {_esc(item.section)} | {_esc(item.label)} | {_esc(item.status)} | {_esc(item.transition or '—')} | {_esc(item.ahs_value)} | {_esc(item.snmp_value)} |"
+            )
 
     lines.extend(["", f"## {L['warnings_title']}", ""])
     if not result.parser_warnings:

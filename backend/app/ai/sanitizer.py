@@ -203,6 +203,22 @@ def build_ai_context_payload(
         "inventory": _compact_inventory(result),
         "deduplicated_faults": faults,
     }
+    if result.snmp_enrichment and result.snmp_enrichment.applied_entries:
+        payload["snmp_live_verification"] = {
+            "checked_at": result.snmp_enrichment.checked_at,
+            "fail_to_ok": result.snmp_enrichment.fail_to_ok,
+            "ok_to_fail": result.snmp_enrichment.ok_to_fail,
+            "new_events": result.snmp_enrichment.new_events,
+            "changes": [
+                {
+                    "section": e.section,
+                    "label": e.label,
+                    "status": e.status,
+                    "transition": e.transition,
+                }
+                for e in result.snmp_enrichment.applied_entries[:20]
+            ],
+        }
 
     if anonymize:
         payload = _sanitize_recursive(payload, state)

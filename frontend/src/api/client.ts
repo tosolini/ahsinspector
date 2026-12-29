@@ -4,6 +4,10 @@ import type {
   AiPreviewResponse,
   HealthResponse,
   Locale,
+  SnmpComparisonResult,
+  SnmpCredentials,
+  SnmpScope,
+  SnmpTestResponse,
 } from "../types/ahs";
 
 export async function fetchHealth(): Promise<HealthResponse | null> {
@@ -135,4 +139,44 @@ export async function runAiAnalysis(params: {
     throw new Error(err.detail || `HTTP ${resp.status}`);
   }
   return (await resp.json()) as AiAnalyzeResponse;
+}
+
+export async function testSnmpConnection(params: {
+  target: string;
+  port: number;
+  timeout: number;
+  retries: number;
+  credentials: SnmpCredentials;
+}): Promise<SnmpTestResponse> {
+  const resp = await fetch("/api/snmp/test", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  if (!resp.ok) {
+    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
+    throw new Error(err.detail || `HTTP ${resp.status}`);
+  }
+  return (await resp.json()) as SnmpTestResponse;
+}
+
+export async function compareWithSnmp(params: {
+  target: string;
+  port: number;
+  timeout: number;
+  retries: number;
+  credentials: SnmpCredentials;
+  scope: SnmpScope;
+  analysis: AhsAnalysisResult;
+}): Promise<SnmpComparisonResult> {
+  const resp = await fetch("/api/snmp/compare", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  if (!resp.ok) {
+    const err = (await resp.json().catch(() => ({}))) as { detail?: string };
+    throw new Error(err.detail || `HTTP ${resp.status}`);
+  }
+  return (await resp.json()) as SnmpComparisonResult;
 }

@@ -7,10 +7,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.ai_routes import router as ai_router
 from app.api.routes import router as api_router
+from app.api.snmp_routes import router as snmp_router
 
 app = FastAPI(
     title="AHS Inspector API",
-    version="0.3.0",
+    version="0.1.0",
     description="Offline-first HPE Active Health System (.ahs) diagnostic analyzer",
 )
 
@@ -24,3 +25,4 @@ app.add_middleware(
 
 app.include_router(api_router)
 app.include_router(ai_router)
+app.include_router(snmp_router)

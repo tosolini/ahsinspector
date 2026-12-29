@@ -122,6 +122,30 @@ class ParserWarning(BaseModel):
     detail: str | None = None
 
 
+class SnmpEnrichmentEntry(BaseModel):
+    """Provenance record for a single field/item overlaid from live SNMP."""
+
+    id: str
+    section: str
+    label: str
+    status: str
+    transition: str | None = None
+    ahs_value: Any = None
+    snmp_value: Any = None
+
+
+class SnmpEnrichmentSummary(BaseModel):
+    """Reversible live SNMP overlay metadata attached to an AHS analysis."""
+
+    checked_at: str
+    version_used: str
+    applied_count: int = 0
+    fail_to_ok: int = 0
+    ok_to_fail: int = 0
+    new_events: int = 0
+    applied_entries: list[SnmpEnrichmentEntry] = Field(default_factory=list)
+
+
 class AhsAnalysisResult(BaseModel):
     """Root normalized output for AHS Inspector."""
 
@@ -132,3 +156,4 @@ class AhsAnalysisResult(BaseModel):
     inventory: AhsInventory = Field(default_factory=AhsInventory)
     artifacts: list[AhsArtifact] = Field(default_factory=list)
     parser_warnings: list[ParserWarning] = Field(default_factory=list)
+    snmp_enrichment: SnmpEnrichmentSummary | None = None
