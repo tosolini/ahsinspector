@@ -165,3 +165,7 @@ Real `.ahs` tests in `backend/tests/test_parser_samples.py` run automatically if
   uv run --with pyyaml --with pillow python3 scripts/sync_netbox_images.py
   ```
 - **Author**: Walter Tosolini ([Website](https://www.tosolini.info) · [GitHub](https://github.com/tosolini) · [LinkedIn](https://www.linkedin.com/in/waltertosolini/)).
+
+### Disclaimer & Trademarks
+
+AHS Inspector is an independent, personal open-source project and is **not** affiliated with, endorsed by, sponsored by, or officially connected with Hewlett Packard Enterprise Company (HPE) or any of its subsidiaries or affiliates. **HPE**, **ProLiant**, **iLO**, **Active Health System**, and **Smart Array** are trademarks or registered trademarks of Hewlett Packard Enterprise Development LP. All other product names, logos, and brands are the property of their respective owners and are used strictly for identification and compatibility purposes.

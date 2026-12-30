@@ -1645,6 +1645,21 @@ button {
   font-size: 14px;
 }
 
+.footer-disclaimer {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #64748b;
+  max-width: 92ch;
+}
+
+.footer-disclaimer strong {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Hover states gated for pointer devices (emil-design-eng)
    ========================================================================== */
