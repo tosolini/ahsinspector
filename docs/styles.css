@@ -1646,13 +1646,13 @@ button {
 }
 
 .footer-disclaimer {
+  width: 100%;
   margin: 28px 0 0;
   padding-top: 20px;
   border-top: 1px solid var(--border-dark);
   font-size: 12.5px;
   line-height: 1.55;
   color: #64748b;
-  max-width: 92ch;
 }
 
 .footer-disclaimer strong {
