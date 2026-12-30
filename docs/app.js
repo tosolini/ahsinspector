@@ -401,9 +401,35 @@
 
       const status = document.getElementById("release-status");
       if (status && tag) {
-        status.innerHTML = foundCount > 0
-          ? `Direct installer links resolved for release <strong>${tag}</strong>. View checksums and notes on <a href="${release.html_url}" target="_blank" rel="noreferrer">GitHub Releases</a>.`
-          : `Latest release is <strong>${tag}</strong>. Browse all assets on <a href="${release.html_url}" target="_blank" rel="noreferrer">GitHub Releases</a>.`;
+        const prefix = foundCount > 0
+          ? "Direct installer links resolved for release "
+          : "Latest release is ";
+        const middle = foundCount > 0
+          ? ". View checksums and notes on "
+          : ". Browse all assets on ";
+
+        const strong = document.createElement("strong");
+        strong.textContent = tag;
+
+        const safeUrl =
+          typeof release.html_url === "string" &&
+          release.html_url.startsWith("https://github.com/")
+            ? release.html_url
+            : "https://github.com/tosolini/ahsinspector/releases/latest";
+
+        const link = document.createElement("a");
+        link.href = safeUrl;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = "GitHub Releases";
+
+        status.replaceChildren(
+          document.createTextNode(prefix),
+          strong,
+          document.createTextNode(middle),
+          link,
+          document.createTextNode(".")
+        );
       }
     } catch {
       // Offline / blocked / rate-limited: leave static /releases/latest links intact
