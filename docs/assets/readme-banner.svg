@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="AHS Inspector — Offline HPE Active Health System Analyzer">
+  <defs>
+    <radialGradient id="emeraldGlow" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="slateGlow" cx="85%" cy="85%" r="50%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <clipPath id="outerClip">
+      <rect width="1200" height="360" rx="20" />
+    </clipPath>
+    <clipPath id="cockpitClip">
+      <rect x="612" y="34" width="548" height="292" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Background -->
+    <rect width="1200" height="360" fill="#020617" />
+    <rect width="1200" height="360" fill="url(#emeraldGlow)" />
+    <rect width="1200" height="360" fill="url(#slateGlow)" />
+
+    <!-- Subtle grid pattern -->
+    <g stroke="#1e293b" stroke-width="1" stroke-opacity="0.35">
+      <line x1="0" y1="90" x2="1200" y2="90" />
+      <line x1="0" y1="180" x2="1200" y2="180" />
+      <line x1="0" y1="270" x2="1200" y2="270" />
+      <line x1="200" y1="0" x2="200" y2="360" />
+      <line x1="400" y1="0" x2="400" y2="360" />
+      <line x1="600" y1="0" x2="600" y2="360" />
+      <line x1="800" y1="0" x2="800" y2="360" />
+      <line x1="1000" y1="0" x2="1000" y2="360" />
+    </g>
+
+    <!-- Left column: Brand + Copy + Capability Pills -->
+    <!-- Server icon badge -->
+    <rect x="52" y="48" width="48" height="48" rx="12" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5" />
+    <g transform="translate(64, 60)" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="8" rx="2" />
+      <rect x="2" y="14" width="20" height="8" rx="2" />
+      <line x1="6" y1="6" x2="6.01" y2="6" />
+      <line x1="6" y1="18" x2="6.01" y2="18" />
+    </g>
+
+    <!-- Version tag -->
+    <rect x="116" y="59" width="66" height="26" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+    <text x="149" y="76" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">v0.2.0</text>
+
+    <!-- Offline pill -->
+    <rect x="192" y="59" width="112" height="26" rx="13" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35" stroke-width="1" />
+    <circle cx="207" cy="72" r="3.5" fill="#34d399" />
+    <text x="218" y="76" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">Offline-First</text>
+
+    <!-- Title -->
+    <text x="52" y="152" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.2">AHS Inspector</text>
+
+    <!-- Subtitle -->
+    <text x="52" y="192" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">HPE Active Health System (.ahs) diagnostic analyzer</text>
+    <text x="52" y="218" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400">for iLO 4, iLO 5, and iLO 6 · Ephemeral local parsing</text>
+
+    <!-- Capability pills -->
+    <g transform="translate(52, 256)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="128" height="32" rx="8" fill="#0f172a" stroke="#334155" />
+      <text x="64" y="20" text-anchor="middle" fill="#f8fafc">Docker Compose</text>
+
+      <rect x="138" y="0" width="136" height="32" rx="8" fill="#0f172a" stroke="#334155" />
+      <text x="206" y="20" text-anchor="middle" fill="#f8fafc">Desktop (Tauri v2)</text>
+
+      <rect x="284" y="0" width="112" height="32" rx="8" fill="#0f172a" stroke="#334155" />
+      <text x="340" y="20" text-anchor="middle" fill="#e2e8f0">SNMP v1/v2c/v3</text>
+
+      <rect x="406" y="0" width="108" height="32" rx="8" fill="#0f172a" stroke="#334155" />
+      <text x="460" y="20" text-anchor="middle" fill="#e2e8f0">Local AI Ready</text>
+    </g>
+
+    <!-- Right column: Mini Health Cockpit preview -->
+    <rect x="612" y="34" width="548" height="292" rx="14" fill="#f8fafc" stroke="url(#cardBorder)" stroke-width="1.5" />
+    <g clip-path="url(#cockpitClip)">
+      <!-- Cockpit top bar -->
+      <rect x="612" y="34" width="548" height="44" fill="#0f172a" />
+      <circle cx="634" cy="56" r="4.5" fill="#10b981" />
+      <text x="648" y="60" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Health Cockpit</text>
+
+      <!-- Mode pill inside mockup -->
+      <rect x="974" y="43" width="170" height="26" rx="7" fill="#020617" stroke="#334155" />
+      <rect x="1058" y="46" width="83" height="20" rx="5" fill="#1e293b" stroke="#10b981" stroke-opacity="0.55" />
+      <text x="1017" y="60" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600">Static .ahs</text>
+      <circle cx="1071" cy="56" r="2.8" fill="#34d399" />
+      <text x="1104" y="60" text-anchor="middle" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600">SNMP Live</text>
+
+      <!-- Server banner -->
+      <rect x="628" y="92" width="516" height="54" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+      <text x="644" y="114" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">HPE ProLiant DL380 Gen10</text>
+      <rect x="838" y="100" width="76" height="20" rx="10" fill="#f1f5f9" stroke="#e2e8f0" />
+      <text x="876" y="114" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">iLO 5 · v2.99</text>
+      <text x="644" y="133" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">868703-B21 · 2x Xeon 6248 · 384 GB DDR4 · P408i-a SR</text>
+
+      <!-- 4 KPI Cards -->
+      <g transform="translate(628, 158)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+        <!-- Critical -->
+        <rect x="0" y="0" width="122" height="62" rx="10" fill="#fef2f2" stroke="#fecaca" />
+        <text x="12" y="20" fill="#b91c1c" font-size="11" font-weight="600">Critical</text>
+        <text x="12" y="48" fill="#b91c1c" font-size="25" font-weight="700">1</text>
+
+        <!-- Caution -->
+        <rect x="131" y="0" width="122" height="62" rx="10" fill="#fffbeb" stroke="#fde68a" />
+        <text x="143" y="20" fill="#92400e" font-size="11" font-weight="600">Caution</text>
+        <text x="143" y="48" fill="#92400e" font-size="25" font-weight="700">3</text>
+
+        <!-- Repaired -->
+        <rect x="262" y="0" width="122" height="62" rx="10" fill="#f0f9ff" stroke="#bae6fd" />
+        <text x="274" y="20" fill="#0369a1" font-size="11" font-weight="600">Repaired</text>
+        <text x="274" y="48" fill="#0369a1" font-size="25" font-weight="700">6</text>
+
+        <!-- Info -->
+        <rect x="393" y="0" width="123" height="62" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+        <text x="405" y="20" fill="#475569" font-size="11" font-weight="600">Informational</text>
+        <text x="405" y="48" fill="#334155" font-size="25" font-weight="700">16</text>
+      </g>
+
+      <!-- Priority Fault rows -->
+      <rect x="628" y="232" width="516" height="80" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+      <line x1="628" y1="272" x2="1144" y2="272" stroke="#e2e8f0" />
+
+      <!-- Row 1: Fail -> OK -->
+      <rect x="642" y="242" width="62" height="20" rx="10" fill="#f0f9ff" stroke="#bae6fd" />
+      <text x="673" y="256" text-anchor="middle" fill="#0369a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Repaired</text>
+      <text x="714" y="256" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500">Power Supply 2 input restored (Bay 2)</text>
+      <rect x="1054" y="242" width="76" height="20" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
+      <text x="1092" y="256" text-anchor="middle" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">Fail &#x2192; OK</text>
+
+      <!-- Row 2: Critical -->
+      <rect x="642" y="282" width="56" height="20" rx="10" fill="#fef2f2" stroke="#fecaca" />
+      <text x="670" y="296" text-anchor="middle" fill="#b91c1c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Critical</text>
+      <text x="708" y="296" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500">Smart Array P408i-a cache battery degraded</text>
+      <text x="1130" y="296" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">CPQIDA</text>
+    </g>
+
+    <!-- Outer subtle border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="19.5" fill="none" stroke="#1e293b" stroke-width="1.5" />
+  </g>
+</svg>

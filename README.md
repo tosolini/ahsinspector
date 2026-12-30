@@ -1,8 +1,29 @@
 # AHS Inspector `v0.2.0`
 
-Self-hosted, offline-first web application and CLI for inspecting **HPE Active Health System (`.ahs`)** diagnostic logs exported from **iLO 4, iLO 5, and iLO 6** servers — with optional **live SNMP reconciliation (`v1` / `v2c` / `v3`)** and **privacy-first AI Diagnostics**.
+<p align="center">
+  <a href="https://tosolini.github.io/ahsinspector/">
+    <img src="docs/assets/readme-banner.svg" alt="AHS Inspector — Offline HPE Active Health System Analyzer" width="100%" />
+  </a>
+</p>
+
+Self-hosted, offline-first web application, CLI, and native desktop app for inspecting **HPE Active Health System (`.ahs`)** diagnostic logs exported from **iLO 4, iLO 5, and iLO 6** servers — with optional **live SNMP reconciliation (`v1` / `v2c` / `v3`)** and **privacy-first AI Diagnostics**.
 
 > Built for privacy-sensitive environments: uploaded `.ahs` files are parsed in ephemeral temporary storage and deleted immediately after analysis, with zero external network calls required.
+
+**[Website & Downloads](https://tosolini.github.io/ahsinspector/)** · **[Desktop App Guide](docs/DESKTOP.md)** · **[GitHub Releases](https://github.com/tosolini/ahsinspector/releases/latest)**
+
+---
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+    A[".ahs File Upload<br/>(iLO 4 / 5 / 6)"] --> B["Kaitai Struct Parser<br/>(ABJR · .zbb · Redfish)"]
+    B --> C["Health Cockpit<br/>Event Explorer &amp; Inventory"]
+    B --> D["Artifact Inspector<br/>&amp; JSON/Markdown Export"]
+    E["Optional SNMP Check<br/>(v1 / v2c / v3)"] -. "Reversible Overlay" .-> C
+    F["Optional Local AI<br/>(Ollama / Sanitized Payload)"] -. "Redacted Summary" .-> C
+```
 
 ---
 
