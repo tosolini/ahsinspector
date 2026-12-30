@@ -205,6 +205,7 @@
     btn.addEventListener("click", () => {
       const side = btn.getAttribute("data-elev-side");
       if (!elevImg || (side !== "front" && side !== "rear")) return;
+      const isFront = side === "front";
       for (const b of elevButtons) {
         const active = b === btn;
         b.classList.toggle("is-active", active);
@@ -212,8 +213,12 @@
       }
       elevImg.classList.add("is-swapping");
       window.setTimeout(() => {
-        elevImg.src = `assets/dl380-gen10-${side}.webp`;
-        elevImg.alt = `HPE ProLiant DL380 Gen10 ${side} rack elevation`;
+        elevImg.src = isFront
+          ? "assets/dl380-gen10-front.webp"
+          : "assets/dl380-gen10-rear.webp";
+        elevImg.alt = isFront
+          ? "HPE ProLiant DL380 Gen10 front rack elevation"
+          : "HPE ProLiant DL380 Gen10 rear rack elevation";
         elevImg.classList.remove("is-swapping");
       }, 90);
     });
