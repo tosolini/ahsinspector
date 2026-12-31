@@ -98,7 +98,7 @@ async def analyze_ahs(
                     total_written += len(chunk)
                     if total_written > settings.max_upload_bytes:
                         raise HTTPException(
-                            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                             detail=f"File exceeds maximum allowed size of {settings.max_upload_mb} MB",
                         )
                     out_f.write(chunk)
@@ -115,7 +115,7 @@ async def analyze_ahs(
             result = await to_thread.run_sync(parse_ahs_file, dest)
         except ValueError as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
             ) from exc
         except Exception as exc:
